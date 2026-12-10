@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teatro de Verano Sanlorencino</title>
+<meta name="description" content="Festival Teatro de Verano Sanlorencino: teatro gratuito, comunitario y de calidad en San Lorenzo, Santa Fe, desde 2022. Organiza Segundo Plan Producciones.">
+<meta name="theme-color" content="#5E2043">
+<meta property="og:title" content="Festival Teatro de Verano Sanlorencino">
+<meta property="og:description" content="Teatro gratuito, comunitario y de calidad en nuestra ciudad. Desde 2022 en San Lorenzo, Santa Fe.">
+<meta property="og:type" content="website">
+<!-- DIRECCIÓN DE LA WEB: si la organización de GitHub tiene otro nombre, cambiá "teatrodeverano" en estas tres líneas -->
+<link rel="canonical" href="https://teatrodeverano.github.io/">
+<meta property="og:url" content="https://teatrodeverano.github.io/">
+<meta property="og:image" content="https://teatrodeverano.github.io/img/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="logos/festival-isotipo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icono-180.png">
+<style>
+/* VOICE  occasion: a hometown festival telling its own story, proud and warm, never loud
+   IDEA   the festival's own printed pieces, one per summer: each edition repaints the room as you scroll
+   PICTURE fixed full-screen backdrop that crossfades from one edition's palette to the next; real photos per year
+   COLOUR 2027 ciruela/coral/menta frames the page; 2022 bordó, 2023 negro y turquesa, 2024 violeta y naranja, 2025 violeta y verde, 2026 azul a naranja
+   TYPE   Montserrat (sistema 2027) for everything, Oswald caps for small edition labels
+   LAYOUT hub like the Linktree on the first screen; one band per year; team and works; venues; support; footer */
+@font-face{font-family:M;src:url(fonts/montserrat-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:M;src:url(fonts/montserrat-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:M;src:url(fonts/montserrat-SemiBold.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:M;src:url(fonts/montserrat-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:M;src:url(fonts/montserrat-ExtraBold.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:O;src:url(fonts/oswald-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+:root{color-scheme:dark;--crema:#FBF6F1;--ciruela:#5E2043;--menta:#A8D7AD;--coral:#F6685B;--ac:var(--menta);--plate:rgba(40,10,28,.62)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:#2a0f1f;color:var(--crema);font:400 16px/1.55 M,"Montserrat",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{max-width:100%;display:block}
+[hidden]{display:none!important}
+.band{padding:clamp(40px,7vw,96px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.lbl{font:500 15px/1.2 O,"Oswald",sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--ac);margin:0}
+.rule{display:block;width:120px;height:7px;border-radius:4px;background:linear-gradient(90deg,var(--menta),#C9E9C3);margin:14px 0 0}
+.h2{font-size:clamp(30px,4.2vw,50px);line-height:1.05;letter-spacing:-.02em;font-weight:800;margin:6px 0 0;max-width:20ch;text-wrap:balance}
+.intro-p{max-width:60ch;font-size:17px;margin:18px 0 0}
+:focus-visible{outline:3px solid var(--menta);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.bgs{position:fixed;inset:0;z-index:-2;pointer-events:none}
+.bgs div{position:absolute;inset:0;opacity:0;will-change:opacity}
+.bgs div:first-child{opacity:1}
+.bgs .grain{opacity:.07;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.b-hoy,.b-2027{background:#5E2043 url(img/fondo-2027-v.webp) center/cover}
+.b-2022{background:radial-gradient(ellipse 55% 42% at 50% -6%,rgba(255,150,190,.55),rgba(255,120,170,.12) 60%,transparent 75%),radial-gradient(ellipse 70% 22% at 50% 104%,rgba(255,110,160,.38),transparent 70%),linear-gradient(180deg,#4a0d29 0%,#2c0717 55%,#1a040e 100%)}
+.b-2023{background:linear-gradient(0deg,rgba(54,170,163,.42),transparent 26%),radial-gradient(ellipse 90% 70% at 50% 45%,#121214 50%,transparent 100%),repeating-linear-gradient(45deg,rgba(196,26,52,.5) 0 2px,transparent 2px 30px),repeating-linear-gradient(-45deg,rgba(196,26,52,.5) 0 2px,transparent 2px 30px),#0b0b0c}
+.b-2024{background:radial-gradient(ellipse 60% 45% at 92% 100%,rgba(245,150,50,.5),transparent 70%),radial-gradient(ellipse 60% 50% at 0% 0%,rgba(140,80,200,.45),transparent 70%),linear-gradient(160deg,#33155c 0%,#4b1f7c 50%,#2a0f48 100%)}
+.b-2025{background:radial-gradient(ellipse 65% 50% at 0% 100%,rgba(88,188,130,.6),transparent 70%),radial-gradient(ellipse 50% 40% at 100% 85%,rgba(143,227,136,.35),transparent 70%),linear-gradient(160deg,#4E0250 0%,#801A86 48%,#645986 100%)}
+.b-2026{background:linear-gradient(172deg,#0b3563 0%,#0f6f80 38%,#1f977f 55%,#d9784a 84%,#e8613f 100%)}
+.b-equipo{background:radial-gradient(ellipse 70% 50% at 100% 0%,rgba(246,104,91,.28),transparent 70%),linear-gradient(180deg,#3a1229,#24091a)}
+@media (min-aspect-ratio:1/1){.b-hoy,.b-2027{background-image:url(img/fondo-2027-h.webp)}}
+</style>
+<div class="bgs" aria-hidden="true">
+  <div class="b-hoy" data-k="hoy"></div>
+  <div class="b-2022" data-k="2022"></div>
+  <div class="b-2023" data-k="2023"></div>
+  <div class="b-2024" data-k="2024"></div>
+  <div class="b-2025" data-k="2025"></div>
+  <div class="b-2026" data-k="2026"></div>
+  <div class="b-2027" data-k="2027"></div>
+  <div class="b-equipo" data-k="equipo"></div>
+  <div class="grain" style="opacity:.07"></div>
+</div>
+
+<style>
+.hub{min-height:100svh;display:grid;align-items:center;padding:clamp(28px,6vw,80px) max(5vw,16px) 72px;position:relative}
+.hub-in{max-width:1180px;margin:0 auto;width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,96px);align-items:center}
+.brand{display:flex;flex-direction:column;align-items:center;text-align:center}
+.brand img{width:min(100%,430px);height:auto}
+.brand p{font-size:clamp(17px,1.6vw,20px);font-weight:500;max-width:26ch;margin:26px auto 0;line-height:1.4;text-wrap:balance}
+.brand .where{max-width:none;font:500 14px/1.3 O,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--menta);margin-top:12px}
+.links{display:grid;gap:10px}
+.btn{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:58px;padding:12px 20px;border-radius:14px;background:rgba(36,8,24,.62);border:1.5px solid rgba(251,246,241,.28);text-decoration:none;font-weight:700;font-size:17px;transition:background .2s,border-color .2s,transform .2s;color:var(--crema);font-family:inherit;cursor:pointer;text-align:left}
+.btn:hover{background:rgba(36,8,24,.82);border-color:var(--crema);transform:translateY(-1px)}
+.btn small{display:block;font-weight:500;font-size:13px;opacity:.8;margin-top:2px}
+.btn svg{flex:none;width:22px;height:22px}
+.btn.hot{background:var(--crema);color:var(--ciruela);border-color:var(--crema)}
+.btn.hot:hover{background:#fff}
+.next{display:inline-flex;align-items:center;gap:10px;justify-self:start;margin-top:6px;padding:9px 16px;border:2px solid var(--crema);border-radius:999px;font-weight:700;font-size:14px}
+.next i{width:9px;height:9px;border-radius:50%;background:var(--menta);animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.25}}
+.down{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);font-size:13px;font-weight:600;text-decoration:none;opacity:.85;display:flex;flex-direction:column;align-items:center;gap:4px}
+@media (max-width:760px){.hub-in{grid-template-columns:minmax(0,1fr)}.brand img{width:min(72vw,300px)}.brand p{margin-top:18px}.down{display:none}.hub{min-height:auto;padding-top:36px;padding-bottom:44px}.next{justify-self:center}}
+</style>
+<header class="hub" id="inicio" data-bg="hoy">
+  <div class="hub-in">
+    <div class="brand">
+      <img src="logos/festival-vertical.svg" width="928" height="998" alt="Festival Teatro de Verano Sanlorencino">
+      <p>Teatro gratuito, comunitario y de calidad en nuestra ciudad.</p>
+      <p class="where">San Lorenzo, Santa&nbsp;Fe · desde&nbsp;2022</p>
+    </div>
+    <nav class="links" aria-label="Enlaces principales">
+      <!-- CONVOCATORIA: cuando abra, pegá el link del formulario en href (en lugar de #) y borrá la palabra hidden -->
+      <a class="btn hot" href="#" hidden><span>Convocatoria abierta 2027<small>Inscribí tu obra</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <!-- RESERVAS: el link ya está puesto. Cuando abran las reservas, borrá la palabra hidden. Cuando cierren, volvé a escribirla -->
+      <a class="btn hot" href="https://segundoplanproducciones.github.io/reservas/" hidden><span>Hacé tu reserva<small>Entradas gratuitas</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn" href="#historia"><span>Conocé nuestro festival<small>Cinco ediciones, año por año</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+      <a class="btn" href="#equipo"><span>Quiénes somos<small>El equipo, Segundo Plan y nuestras obras</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+      <a class="btn" href="#salas"><span>Salas y cómo llegar<small>Teatro Aldo Braga y Sala Perrone</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+      <a class="btn" href="#banca"><span>Bancá el festival<small>Alias para aportar</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+      <a class="btn" href="https://www.youtube.com/@Segundoplanproducciones" target="_blank" rel="noopener"><span>Entrevistas en YouTube<small>Charlas con artistas</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M8 16L16 8M9 8h7v7"/></svg></a>
+      <a class="btn" href="https://www.facebook.com/teatrodeveranosanlorencino" target="_blank" rel="noopener"><span>Seguinos en Facebook</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M8 16L16 8M9 8h7v7"/></svg></a>
+      <a class="btn" href="https://www.instagram.com/teatrodeveranosanlorencino/" target="_blank" rel="noopener"><span>Seguinos en Instagram</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M8 16L16 8M9 8h7v7"/></svg></a>
+      <span class="next"><i></i>6.ª edición · marzo 2027 · próximamente</span>
+    </nav>
+  </div>
+  <a class="down" href="#historia">Deslizá<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></a>
+</header>
+
+<style>
+.yrs{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:6px;padding:8px max(5vw,16px);background:rgba(22,6,15,.72);border-bottom:1px solid rgba(251,246,241,.14);overflow-x:auto;scrollbar-width:none}
+.yrs::-webkit-scrollbar{display:none}
+.yrs .iso{flex:none;display:flex;align-items:center;margin-right:8px}
+.yrs .iso img{height:30px;width:auto}
+.yrs a.y{flex:none;text-decoration:none;font-weight:700;font-size:15px;padding:10px 12px;border-radius:999px;opacity:.72;transition:opacity .2s,background .2s,color .2s;white-space:nowrap}
+.yrs a.y:hover{opacity:1}
+.yrs a.y.on{opacity:1;background:var(--ac);color:#1a0610}
+.yrs .sep{flex:none;width:1px;height:22px;background:rgba(251,246,241,.3);margin:0 4px}
+</style>
+<nav class="yrs" aria-label="Secciones">
+  <a class="iso" href="#inicio" aria-label="Volver al inicio"><img src="logos/festival-isotipo.svg" width="380" height="620" alt=""></a>
+  <a class="y" href="#e2022">2022</a><a class="y" href="#e2023">2023</a><a class="y" href="#e2024">2024</a><a class="y" href="#e2025">2025</a><a class="y" href="#e2026">2026</a><a class="y" href="#e2027">2027</a><i class="sep" aria-hidden="true"></i><a class="y" href="#equipo">Equipo</a><a class="y" href="#salas">Salas</a><a class="y" href="#banca">Bancá</a><a class="y" href="#acompanan">Acompañan</a>
+</nav>
+
+<style>
+.yr{min-height:100svh}
+.yhead{display:flex;flex-wrap:wrap;align-items:flex-end;gap:6px 22px;margin-bottom:clamp(20px,3vw,36px)}
+.yn{font-weight:800;font-size:clamp(84px,17vw,200px);line-height:.82;letter-spacing:-.04em;margin:0}
+.ymeta{padding-bottom:8px}
+.ymeta .when{font-size:clamp(17px,1.8vw,21px);font-weight:600;margin:6px 0 0}
+.camp{padding:0 0 10px 22px;border-left:1.5px solid rgba(251,246,241,.3);margin-left:4px}
+.camp img{height:clamp(44px,5vw,60px);width:auto;margin-top:6px}
+@media (max-width:600px){.camp{border-left:0;padding-left:0;margin-left:0;flex-basis:100%}}
+.ygrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(16px,2.4vw,28px);align-items:start}
+.plate{background:var(--plate);border:1px solid rgba(251,246,241,.12);border-radius:16px;padding:clamp(20px,2.6vw,32px)}
+.lead{font-size:clamp(18px,1.7vw,21px);font-weight:600;line-height:1.4;margin:0}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.5em,1fr));gap:14px 18px;margin:22px 0 4px;padding:18px 0 0;border-top:1px solid rgba(251,246,241,.18)}
+.nums b{display:block;font-size:clamp(28px,3vw,38px);font-weight:800;line-height:1;letter-spacing:-.02em;color:var(--ac);white-space:nowrap}
+.nums span{display:block;font-size:14px;font-weight:500;margin-top:6px;line-height:1.3}
+.nums:has(>div:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr))}
+.hitos{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.hitos li{padding-left:22px;position:relative}
+.hitos li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:10px;border-radius:3px;background:var(--ac)}
+.mos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0}
+.mos img{width:100%;height:100%;object-fit:cover;border-radius:6px;aspect-ratio:4/3;background:rgba(0,0,0,.25)}
+.mos img:first-child{grid-column:1/-1;aspect-ratio:3/2}
+.feat{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);margin-top:clamp(16px,2.4vw,28px);border-radius:16px;overflow:hidden;background:var(--plate);border:1px solid rgba(251,246,241,.12)}
+.feat img{width:100%;height:100%;object-fit:cover;aspect-ratio:3/2}
+.feat .ft{padding:clamp(20px,3vw,36px);align-self:center}
+.feat h3{font-size:clamp(26px,3vw,38px);line-height:1.08;font-weight:800;letter-spacing:-.02em;margin:8px 0 0;text-wrap:balance}
+.feat .who{font-size:18px;font-weight:700;color:var(--ac);margin:8px 0 0}
+.feat p.d{margin:12px 0 0;font-size:15px}
+.prog{margin-top:clamp(16px,2.4vw,28px)}
+.prog h3{font-size:20px;font-weight:800;margin:0 0 14px;letter-spacing:-.01em}
+.obras{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:2px 28px}
+.obras li{padding:11px 0;border-top:1px solid rgba(251,246,241,.16)}
+.obras b{display:block;font-size:17px;font-weight:700;line-height:1.25}
+.obras span{display:block;font-size:14px;opacity:.85;margin-top:3px}
+.obras em{display:inline-block;font:500 12px/1 O,sans-serif;text-transform:uppercase;letter-spacing:.06em;font-style:normal;color:var(--ac);border:1px solid var(--ac);border-radius:999px;padding:4px 8px;margin-top:7px}
+.cierre{display:flex;align-items:center;gap:16px;margin-top:18px;padding-top:16px;border-top:1px solid rgba(251,246,241,.18)}
+.cierre img{width:132px;height:auto;flex:none;aspect-ratio:3/2;object-fit:cover;border-radius:6px}
+.cierre p{margin:0;font-size:15px}
+.arch{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:16px}
+.arch span{font-weight:700;font-size:14px;margin-right:4px}
+.arch a{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 14px;border-radius:999px;border:1.5px solid rgba(251,246,241,.35);text-decoration:none;font-size:14px;font-weight:600;background:rgba(0,0,0,.18)}
+.arch a:hover{border-color:var(--crema)}
+.arch a::after{content:"↗";font-size:13px}
+.strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:clamp(10px,1.6vw,18px)}
+.strip img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:6px}
+@media (min-width:861px){.ygrid{align-items:stretch}.mos{grid-template-rows:1fr}.mos img:first-child{height:100%}}
+/* tarjetas de entrevistas: nombre a la izquierda, foto a la derecha con degradé */
+.ents-h{font-size:17px;font-weight:800;margin:26px 0 12px;padding-top:18px;border-top:1px solid rgba(251,246,241,.18)}
+.ents{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+@media (min-width:640px){.ents{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ent.duo .ep::before{width:16%}
+.ent.yt{display:flex;align-items:center;justify-content:center;gap:14px;padding:16px 18px;background:transparent;border:1.5px solid rgba(255,64,84,.42);min-height:96px;text-align:left}
+.ent.yt:hover{border-color:rgba(255,64,84,.85);background:rgba(255,64,84,.06)}
+.ent.yt .yti{flex:none;width:44px;height:44px}
+.ent.yt .et{padding:0;flex:none}
+.ent.yt .et b{font-size:16px}
+.ent.yt .et small{opacity:.88}
+@media (max-width:639px){.ent{grid-template-columns:minmax(0,1fr) 46%}}
+@media (max-width:420px){.ent.yt{gap:12px;padding:14px}.ent.yt .yti{width:38px;height:38px}.ent.yt .et b{font-size:15px}.ent.yt .et small{font-size:13px}}
+.ent{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 40%;border-radius:14px;overflow:hidden;background:var(--card);border:1px solid rgba(251,246,241,.16);text-decoration:none;transition:border-color .2s,transform .2s}
+.ent:hover{border-color:var(--crema);transform:translateY(-2px)}
+.ent .et{display:flex;flex-direction:column;justify-content:center;gap:3px;padding:12px 4px 12px 16px;position:relative;z-index:1}
+.ent .et i{font:500 11px/1.2 O,sans-serif;font-style:normal;text-transform:uppercase;letter-spacing:.07em;color:var(--ac)}
+.ent .et b{font-size:15.5px;line-height:1.22;font-weight:800}
+.ent .et small{font-size:13px;font-weight:600;opacity:.85;margin-top:2px}
+.ent .ep{position:relative;aspect-ratio:3/2}
+.ent .ep img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ent .ep::before{content:"";position:absolute;inset:0 auto 0 -1px;width:45%;background:linear-gradient(90deg,var(--card),transparent);z-index:1}
+.acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.act{margin:0;border-radius:14px;overflow:hidden;background:var(--card);border:1px solid rgba(251,246,241,.16)}
+.act .ap{position:relative}
+.act .ap img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.act .more{position:absolute;right:10px;bottom:10px;font:500 12px/1 O,sans-serif;letter-spacing:.05em;text-transform:uppercase;background:rgba(8,6,10,.7);padding:6px 10px;border-radius:99px;pointer-events:none}
+.act figcaption{display:grid;gap:3px;padding:12px 14px 14px}
+.act figcaption i{font:500 11px/1.2 O,sans-serif;font-style:normal;text-transform:uppercase;letter-spacing:.07em;color:var(--ac)}
+.act figcaption b{font-size:15px;line-height:1.25;font-weight:800}
+.act figcaption span{font-size:14px;opacity:.85}
+@media (max-width:760px){.acts{grid-template-columns:minmax(0,1fr)}.act{display:grid;grid-template-columns:42% minmax(0,1fr);align-items:center}.act .ap img{height:100%;min-height:110px}.act .more{right:6px;bottom:6px;font-size:10.5px;padding:5px 8px}}
+/* cierre grande: texto a la izquierda, foto a la derecha con degradé */
+.clo{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);margin-top:clamp(16px,2.4vw,28px);border-radius:16px;overflow:hidden;background:var(--card);border:1px solid rgba(251,246,241,.12)}
+.clo .ft{padding:clamp(22px,3vw,40px);align-self:center;position:relative;z-index:1}
+.clo h3{font-size:clamp(28px,3.4vw,44px);line-height:1.05;font-weight:800;letter-spacing:-.02em;margin:8px 0 0;text-wrap:balance}
+.clo p.d{margin:12px 0 0;font-size:16px;max-width:34ch}
+.clo .ph{position:relative;min-height:300px}
+.clo .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.clo .more{position:absolute;right:12px;bottom:12px;z-index:2;font:500 12px/1 O,sans-serif;letter-spacing:.05em;text-transform:uppercase;background:rgba(8,6,10,.7);padding:6px 10px;border-radius:99px;pointer-events:none}
+.clo.reina .ph img{object-position:50% 30%}
+@media (min-width:861px){.clo.reina .ph{min-height:340px}}
+.clo .ph::before{content:"";position:absolute;inset:0 auto 0 -1px;width:40%;background:linear-gradient(90deg,var(--card),transparent);z-index:1}
+@media (max-width:860px){.ygrid{grid-template-columns:minmax(0,1fr)}.mos{order:-1}.feat{grid-template-columns:minmax(0,1fr)}
+  .clo{grid-template-columns:minmax(0,1fr)}.clo .ph{order:-1;min-height:0;aspect-ratio:16/10}.clo .ph::before{inset:auto 0 -1px 0;width:auto;height:45%;background:linear-gradient(0deg,var(--card),transparent)}}
+@media (max-width:480px){.cierre{flex-direction:column;align-items:flex-start}.cierre img{width:100%}}
+</style>
+<main id="historia">
+<section class="band" style="padding-bottom:0" data-bg="hoy">
+  <div class="wrap">
+    <p class="lbl">Nuestra historia</p>
+    <h2 class="h2">Cinco veranos de teatro en San Lorenzo</h2>
+    <span class="rule"></span>
+    <p class="intro-p">Desde 2022 armamos cada verano un festival gratuito, con cachet para los elencos y salas llenas de vecinas y vecinos.</p>
+  </div>
+</section>
+
+<section class="band yr" id="e2022" data-bg="2022" style="--ac:#FF7FA8;--plate:rgba(34,4,18,.66);--card:#2a0614">
+  <div class="wrap">
+    <div class="yhead"><h2 class="yn">2022</h2><div class="ymeta"><p class="lbl">Primera edición</p><p class="when">16 al 20 de febrero</p></div></div>
+    <div class="ygrid">
+      <div class="plate">
+        <p class="lead">Nace el festival. En 2021 el proyecto fue seleccionado por el Instituto Nacional del Teatro, en su Subsidio para la Realización de Ciclos y Programaciones Teatrales.</p>
+        <div class="nums"><div><b>5</b><span>obras</span></div><div><b>5</b><span>días de festival</span></div><div><b>Gratis</b><span>todas las funciones</span></div></div>
+        <ul class="hitos">
+          <li>Después de la pandemia, el teatro volvió a la Sala Bernardo Perrone. El público todavía llegaba con barbijo.</li>
+          <li>Funciones y actividades formativas con elencos de San Lorenzo y la región.</li>
+          <li>Conversatorio <i>Feminismos y disidencias en la práctica teatral</i>, con Paola Gracioli.</li>
+          <li>Desmontaje de <i>Objetos que al caer no se rompen</i>, con Mauricio Stirnemann.</li>
+          <li>Quedan fijadas las bases que siguen hasta hoy: entrada gratuita, trabajo comunitario y continuidad.</li>
+        </ul>
+      </div>
+      <figure class="mos">
+        <img src="img/2022-1.webp" width="1400" height="934" alt="Función de títeres en la primera edición" loading="lazy" decoding="async">
+        <img src="img/2022-2.webp" width="800" height="534" alt="Elenco en escena con instrumentos" loading="lazy" decoding="async">
+        <img src="img/2022-3.webp" width="800" height="534" alt="Escena de comedia" loading="lazy" decoding="async">
+        <img src="img/2022-4.webp" width="800" height="534" alt="Público en la sala" loading="lazy" decoding="async">
+      </figure>
+    </div>
+    <div class="plate prog">
+      <h3>Programación 2022</h3>
+      <ol class="obras">
+        <li><b>Vecinas</b><span>Dirección: Florencia Theler · San Lorenzo</span></li>
+        <li><b>Las diferentes maneras de dejarse</b><span>Dirección: Adrián Moriconi · San Lorenzo</span></li>
+        <li><b>Contrametamorfosis</b><span>Dirección: Nicolás Terzaghi · San Lorenzo</span></li>
+        <li><b>No apagués la luz</b><span>Dirección: Pablo Aguiar · Capitán Bermúdez</span></li>
+        <li><b>Ceferino Mate Concert</b><span>Dirección: Mariano Rey · San Lorenzo</span></li>
+      </ol>
+      <h4 class="ents-h">Entrevistas y charlas 2022</h4>
+      <div class="ents">
+        <a class="ent" href="https://www.youtube.com/watch?v=GJJMdZdP8Xk" target="_blank" rel="noopener"><span class="et"><i>Entrevista</i><b>Florencia Belén Theler</b><small>Ver la entrevista ↗</small></span><span class="ep"><img src="img/ent-theler.webp" width="600" height="400" alt="" loading="lazy" decoding="async"></span></a>
+        <a class="ent" href="https://www.youtube.com/watch?v=jU5DP4UtsSY" target="_blank" rel="noopener"><span class="et"><i>Entrevista</i><b>Adrián Moriconi</b><small>Ver la entrevista ↗</small></span><span class="ep"><img src="img/ent-moriconi.webp" width="600" height="400" alt="" loading="lazy" decoding="async"></span></a>
+        <a class="ent" href="https://www.youtube.com/watch?v=Uick46Rzobk" target="_blank" rel="noopener"><span class="et"><i>Entrevista</i><b>Pablo Aguiar</b><small>Ver la entrevista ↗</small></span><span class="ep"><img src="img/ent-aguiar.webp" width="600" height="400" alt="" loading="lazy" decoding="async"></span></a>
+        <a class="ent" href="https://www.youtube.com/watch?v=SREpulRrtxE" target="_blank" rel="noopener"><span class="et"><i>Entrevista</i><b>Gabriel Marinucci</b><small>Ver la entrevista ↗</small></span><span class="ep"><img src="img/ent-marinucci.webp" width="600" height="400" alt="" loading="lazy" decoding="async"></span></a>
+        <a class="ent" href="https://www.youtube.com/watch?v=-6KdnBY5ndo" target="_blank" rel="noopener"><span class="et"><i>Entrevista</i><b>Yamilé Alonso</b><small>Ver la entrevista ↗</small></span><span class="ep"><img src="img/ent-alonso.webp" width="600" height="400" alt="" loading="lazy" decoding="async"></span></a>
+        <a class="ent" href="https://www.youtube.com/watch?v=ZoLfT16bot4" target="_blank" rel="noopener"><span class="et"><i>Conversatorio</i><b>Feminismos y disidencias en la práctica teatral</b><small>Ver el conversatorio ↗</small></span><span class="ep"><img src="img/ent-conversatorio.webp" width="600" height="400" alt="" loading="lazy" decoding="async"></span></a>
+        <a class="ent" href="https://www.youtube.com/watch?v=zniTsDoz3bQ" target="_blank" rel="noopener"><span class="et"><i>Desmontaje</i><b>Objetos que al caer no se rompen</b><small>Ver el desmontaje ↗</small></span><span class="ep"><img src="img/ent-desmontaje.webp" width="600" height="400" alt="" loading="lazy" decoding="async"></span></a>
+        <a class="ent yt" href="https://www.youtube.com/@Segundoplanproducciones/videos" target="_blank" rel="noopener"><img class="yti" src="img/youtube.png" width="128" height="128" alt=""><span class="et"><b>Mirá estas entrevistas</b><small>en nuestro canal de YouTube ↗</small></span></a>
+      </div>
+    </div>
+    <div class="clo">
+      <div class="ft">
+        <p class="lbl">El cierre</p>
+        <h3>La Última Travesura</h3>
+        <p class="d">La banda tocó por primera y única vez para cerrar la primera edición, en Casa Café Cultural.</p>
+      </div>
+      <div class="ph"><img src="img/cierre-2022.webp" width="1600" height="948" alt="La Última Travesura tocando en el cierre del festival" loading="lazy" decoding="async"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band yr" id="e2023" data-bg="2023" style="--ac:#4FCBC1;--plate:rgba(6,6,8,.72);--card:#101012">
+  <div class="wrap">
+    <div class="yhead"><h2 class="yn">2023</h2><div class="ymeta"><p class="lbl">Segunda edición</p><p class="when">22 al 26 de febrero</p></div></div>
+    <div class="ygrid">
+      <div class="plate">
+        <p class="lead">La segunda edición confirma que el festival llegó para quedarse.</p>
+        <div class="nums"><div><b>8</b><span>obras</span></div><div><b>5</b><span>días de festival</span></div><div><b>2</b><span>clases de teatro</span></div><div><b>2</b><span>conferencias</span></div></div>
+        <ul class="hitos">
+          <li>Clases de teatro para infancias y para adultos.</li>
+          <li>Aldo Pricco y Jorge Dubatti hablan sobre el análisis del espectador.</li>
+          <li>Nicolás Terzaghi y Edgardo Molinelli repasan la historia del teatro sanlorencino.</li>
+          <li>Jorge Dubatti hace un desmontaje de <i>Combate de San Lorenzo</i> desde la Escuela de Espectadores.</li>
+        </ul>
+      </div>
+      <figure class="mos">
+        <img src="img/2023-1.webp" width="1400" height="934" alt="Narrador con guitarra en escena" loading="lazy" decoding="async">
+        <img src="img/2023-2.webp" width="800" height="534" alt="Teatro de objetos" loading="lazy" decoding="async">
+        <img src="img/2023-3.webp" width="800" height="534" alt="El niño fantasma, de Alquimia Títeres, en la vereda" loading="lazy" decoding="async">
+        <img src="img/2023-4.webp" width="800" height="534" alt="Público riendo en la platea" loading="lazy" decoding="async">
+      </figure>
+    </div>
+    <div class="plate prog">
+      <h3>Programación 2023</h3>
+      <ol class="obras">
+        <li><b>El niño fantasma</b><span>Alquimia Títeres · Capitán Bermúdez</span></li>
+        <li><b>Cantando te cuento</b><span>Dirección: Mariano Rey · San Lorenzo</span></li>
+        <li><b>Combate de San Lorenzo</b><span>Dirección: Gretel Payer · San Lorenzo</span></li>
+        <li><b>Una cuota de humor</b><span>Dirección: Alfredo Deniz · San Lorenzo</span></li>
+        <li><b>Historia de una iguana</b><span>Dirección: Melisa Bissutti · San Lorenzo</span></li>
+        <li><b>Los tesoros inexplicables</b><span>Dirección: Irupé Vitali · Rosario</span></li>
+        <li><b>Los Chuchos</b><span>Dirección: Pato Maggioni · San Lorenzo</span></li>
+        <li><b>Gauchos reversibles</b><span>Dirección: Olgado y Terzaghi · San Lorenzo y Rosario</span></li>
+      </ol>
+      <h4 class="ents-h">Conferencias y desmontaje 2023</h4>
+      <div class="acts">
+        <figure class="act">
+          <div class="ap"><img src="img/act23-conf.webp" width="800" height="600" alt="Aldo Pricco y Jorge Dubatti en el escenario" loading="lazy" decoding="async"><img hidden src="img/act23-conf-2.webp" width="1600" height="1068" alt="Aldo Pricco de pie, junto al monitor" loading="lazy" decoding="async"><img hidden src="img/act23-conf-3.webp" width="1600" height="1068" alt="Jorge Dubatti en la platea, mirando la charla" loading="lazy" decoding="async"><span class="more">+2 fotos</span></div>
+          <figcaption><i>Conferencia</i><b>El análisis del espectador</b><span>Aldo Pricco y Jorge Dubatti</span></figcaption>
+        </figure>
+        <figure class="act">
+          <div class="ap"><img src="img/act23-desm.webp" width="800" height="600" alt="Jorge Dubatti durante el desmontaje" loading="lazy" decoding="async"><img hidden src="img/act23-desm-full.webp" width="1600" height="1068" alt="El desmontaje de Combate de San Lorenzo" loading="lazy" decoding="async"><span class="more">+1 foto</span></div>
+          <figcaption><i>Desmontaje</i><b>Combate de San Lorenzo, desde la Escuela de Espectadores</b><span>Jorge Dubatti</span></figcaption>
+        </figure>
+        <figure class="act">
+          <div class="ap"><img src="img/act23-hist.webp" width="800" height="600" alt="Nicolás Terzaghi y Edgardo Molinelli durante la charla" loading="lazy" decoding="async"><img hidden src="img/act23-hist-2.webp" width="1600" height="1068" alt="Nicolás Terzaghi y Edgardo Molinelli" loading="lazy" decoding="async"><span class="more">+1 foto</span></div>
+          <figcaption><i>Conferencia</i><b>Historia del teatro sanlorencino</b><span>Nicolás Terzaghi y Edgardo Molinelli</span></figcaption>
+        </figure>
+      </div>
+      <h4 class="ents-h">Entrevistas 2023</h4>
+      <div class="ents">
+        <a class="ent" href="https://www.youtube.com/watch?v=Utpw_iyFQ24" target="_blank" rel="noopener"><span class="et"><i>Entrevista</i><b>Ezequiel Nobile</b><small>Ver la entrevista ↗</small></span><span class="ep"><img src="img/ent-nobile.webp" width="600" height="400" alt="" loading="lazy" decoding="async"></span></a>
+        <a class="ent" href="https://www.youtube.com/watch?v=F6lAxoW0410" target="_blank" rel="noopener"><span class="et"><i>Entrevista</i><b>Gretel Payer</b><small>Ver la entrevista ↗</small></span><span class="ep"><img src="img/ent-payer.webp" width="600" height="400" alt="" loading="lazy" decoding="async"></span></a>
+        <a class="ent" href="https://www.youtube.com/watch?v=ZB2HCm3tg8w" target="_blank" rel="noopener"><span class="et"><i>Entrevista</i><b>Alfredo Deniz</b><small>Ver la entrevista ↗</small></span><span class="ep"><img src="img/ent-deniz.webp" width="600" height="400" alt="" loading="lazy" decoding="async"></span></a>
+        <a class="ent" href="https://www.youtube.com/watch?v=FFN4TLXWjzc" target="_blank" rel="noopener"><span class="et"><i>Entrevista</i><b>Melisa Bissutti</b><small>Ver la entrevista ↗</small></span><span class="ep"><img src="img/ent-bissutti.webp" width="600" height="400" alt="" loading="lazy" decoding="async"></span></a>
+        <a class="ent" href="https://www.youtube.com/watch?v=FMeeYh9aowY" target="_blank" rel="noopener"><span class="et"><i>Entrevista</i><b>Nicolás Terzaghi</b><small>Ver la entrevista ↗</small></span><span class="ep"><img src="img/ent-terzaghi.webp" width="600" height="400" alt="" loading="lazy" decoding="async"></span></a>
+        <a class="ent yt" href="https://www.youtube.com/@Segundoplanproducciones/videos" target="_blank" rel="noopener"><img class="yti" src="img/youtube.png" width="128" height="128" alt=""><span class="et"><b>Mirá estas entrevistas</b><small>en nuestro canal de YouTube ↗</small></span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band yr" id="e2024" data-bg="2024" style="--ac:#F7A945;--plate:rgba(26,8,46,.66)">
+  <div class="wrap">
+    <div class="yhead"><h2 class="yn">2024</h2><div class="ymeta"><p class="lbl">Tercera edición</p><p class="when">22 al 25 de febrero</p></div><div class="camp"><p class="lbl">Campaña</p><img src="img/mil-pesitos.webp" width="356" height="118" alt="Mil Pesitos"></div></div>
+    <div class="ygrid">
+      <div class="plate">
+        <p class="lead">Un año sin el financiamiento institucional de las ediciones anteriores. La comunidad salió a sostenerlo.</p>
+        <div class="nums"><div><b>8</b><span>obras</span></div><div><b>4</b><span>días de festival</span></div><div><b>~800</b><span>espectadores</span></div></div>
+        <ul class="hitos">
+          <li>La campaña <b>Mil Pesitos</b> invitó a la comunidad a bancar el festival, y circuló fuerte en redes.</li>
+          <li>Vecinas, vecinos, artistas y comercios respondieron.</li>
+          <li>La Municipalidad de San Lorenzo acompañó con las salas y un aporte económico. Junto con lo que juntó Mil Pesitos, eso hizo posible la tercera edición.</li>
+          <li>Abrimos nuestra <b>primera convocatoria nacional</b>. Quedaron seleccionadas <i>¿Querés que te cuente?</i>, de San Nicolás, y <i>W! Noche Edipo</i>, de Rosario.</li>
+        </ul>
+      </div>
+      <figure class="mos">
+        <img src="img/2024-1.webp" width="1080" height="810" alt="Saludo final con la sala llena" loading="lazy" decoding="async">
+        <img src="img/2024-2.webp" width="800" height="534" alt="Escena para infancias" loading="lazy" decoding="async">
+        <img src="img/2024-3.webp" width="800" height="534" alt="Público con los carteles de la campaña Mil Pesitos" loading="lazy" decoding="async">
+        <img src="img/2024-4.webp" width="800" height="534" alt="Infancias en la platea" loading="lazy" decoding="async">
+      </figure>
+    </div>
+    <div class="strip">
+      <img src="img/2024-5.webp" width="800" height="534" alt="Chicas y chicos jugando con burbujas en la vereda" loading="lazy" decoding="async">
+      <img src="img/2024-6.webp" width="800" height="534" alt="Escena frente a cubos de colores" loading="lazy" decoding="async">
+      <img src="img/2024-7.webp" width="800" height="534" alt="Escena en un living" loading="lazy" decoding="async">
+    </div>
+    <div class="plate prog">
+      <h3>Programación 2024</h3>
+      <ol class="obras">
+        <li><b>Cantando te cuento 2</b><span>Dirección: Ezequiel Nobile · San Lorenzo</span></li>
+        <li><b>Sigo aquí</b><span>Dirección: Pablo Aguiar · Capitán Bermúdez</span></li>
+        <li><b>Historias para compartir</b><span>Dirección: Federico Scabuzzo · San Lorenzo</span></li>
+        <li><b>Estado civil: cansados</b><span>Dirección: Alfredo Deniz · San Lorenzo</span></li>
+        <li><b>Juan de los pájaros</b><span>Dirección: Fabricio Del Torre · San Lorenzo</span></li>
+        <li><b>Psico. Está saliendo el sol</b><span>Dirección: Adrián Moriconi · San Lorenzo</span></li>
+        <li><b>¿Querés que te cuente?</b><span>Dirección: Manuel Mansilla · San Nicolás, Buenos Aires</span><em>Convocatoria nacional</em></li>
+        <li><b>W! Noche Edipo</b><span>Dirección: Esteban Goicoechea · Rosario</span><em>Convocatoria nacional</em></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="band yr" id="e2025" data-bg="2025" style="--ac:#8FE388;--plate:rgba(36,2,40,.62);--card:#2f0634">
+  <div class="wrap">
+    <div class="yhead"><h2 class="yn">2025</h2><div class="ymeta"><p class="lbl">Cuarta edición</p><p class="when">19 al 22 de febrero</p></div></div>
+    <div class="ygrid">
+      <div class="plate">
+        <p class="lead">Vuelve el apoyo institucional y el festival da un salto: más de 50 obras postuladas y salas agotadas.</p>
+        <div class="nums"><div><b>+1.200</b><span>espectadores</span></div><div><b>+850</b><span>reservas anticipadas</span></div><div><b>+50</b><span>obras postuladas</span></div></div>
+        <ul class="hitos">
+          <li>Postulaciones de Mendoza, Córdoba, Buenos Aires, México e Italia.</li>
+          <li>Jornada de inclusión con el Centro de Día CREE, un taller y un conversatorio con chicos.</li>
+          <li>Las localidades se agotaron tres días después de publicar la grilla.</li>
+        </ul>
+      </div>
+      <figure class="mos">
+        <img src="img/2025-1.webp" width="1400" height="933" alt="Chicas y chicos conocen los títeres de cerca" loading="lazy" decoding="async">
+        <img src="img/2025-2.webp" width="800" height="533" alt="Escena con payasa" loading="lazy" decoding="async">
+        <img src="img/2025-3.webp" width="800" height="533" alt="Elenco en escena" loading="lazy" decoding="async">
+        <img src="img/2025-4.webp" width="800" height="533" alt="Público con carteles de Vine al festival" loading="lazy" decoding="async">
+      </figure>
+    </div>
+    <div class="feat">
+      <img src="img/apertura-2025.webp" width="1400" height="992" alt="El brote en el escenario del Teatro Aldo Braga" loading="lazy" decoding="async">
+      <div class="ft">
+        <p class="lbl">Función de apertura</p>
+        <h3>El brote</h3>
+        <p class="who">Compañía Criolla · CABA</p>
+        <p class="d">Dirección: Emiliano Dionisi. Actuación: Roberto Peloni.</p>
+        <p class="d">Miércoles 19 de febrero en el Teatro Actor Aldo Braga. Una obra de alcance nacional que trajo público nuevo al festival.</p>
+      </div>
+    </div>
+    <div class="plate prog">
+      <h3>Programación 2025</h3>
+      <ol class="obras">
+        <li><b>El brote</b><span>Dirección: Emiliano Dionisi · CABA</span><em>Apertura</em></li>
+        <li><b>Casi un feliz encuentro</b><span>Dirección: Ofelia Castillo · Rosario</span><em>Convocatoria nacional</em></li>
+        <li><b>Al matadero</b><span>Dirección: Miguel Franchi · Rosario</span><em>Convocatoria nacional</em></li>
+        <li><b>Animal juicio</b><span>Dirección: Ailén Sherbi · Rosario</span><em>Convocatoria nacional</em></li>
+        <li><b>Universo Estupenda Deluxe</b><span>Dirección: Rinaldi y Jozami · Rosario</span><em>Convocatoria nacional</em></li>
+        <li><b>Club de corazones rotos</b><span>Dirección: Germán Geminale · San Lorenzo</span><em>Colectivo TAS</em></li>
+        <li><b>Un mundo, dos reinos</b><span>Dirección: Pablo Aguiar · Capitán Bermúdez</span><em>Colectivo TAS</em></li>
+      </ol>
+    </div>
+    <div class="clo">
+      <div class="ft">
+        <p class="lbl">El cierre</p>
+        <h3>Muña Muña</h3>
+        <p class="d">Terminamos la cuarta edición con fiesta y con Muña Muña en vivo.</p>
+      </div>
+      <div class="ph"><img src="img/cierre-2025.webp" width="1600" height="1067" alt="Muña Muña tocando en el cierre del festival" loading="lazy" decoding="async"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band yr" id="e2026" data-bg="2026" style="--ac:#FFC56E;--plate:rgba(6,22,40,.62);--card:#0b2236">
+  <div class="wrap">
+    <div class="yhead"><h2 class="yn">2026</h2><div class="ymeta"><p class="lbl">Quinta edición</p><p class="when">6, 7 y 8 de marzo</p></div></div>
+    <div class="ygrid">
+      <div class="plate">
+        <p class="lead">Un fin de semana de teatro, abierto por una obra de alcance nacional.</p>
+        <div class="nums"><div><b>+2.000</b><span>espectadores</span></div><div><b>148</b><span>propuestas recibidas</span></div><div><b>5</b><span>obras</span></div><div><b>3</b><span>días de festival</span></div></div>
+        <ul class="hitos">
+          <li>Propuestas de distintas provincias y del exterior.</li>
+          <li>Teatro físico, humor, títeres, música, terror y memoria santafesina, para infancias y adultos.</li>
+          <li>Elencos de Santa Fe, Rosario, Carlos Casares y Buenos Aires.</li>
+        </ul>
+      </div>
+      <figure class="mos">
+        <img src="img/2026-1.webp" width="1400" height="933" alt="Sala llena en la noche de apertura" loading="lazy" decoding="async">
+        <img src="img/2026-2.webp" width="800" height="533" alt="Elenco con guitarra en escena" loading="lazy" decoding="async">
+        <img src="img/2026-3.webp" width="800" height="533" alt="Escena con dos actores" loading="lazy" decoding="async">
+        <img src="img/2026-4.webp" width="800" height="533" alt="Público con carteles de Yo vine al festival" loading="lazy" decoding="async">
+      </figure>
+    </div>
+    <div class="feat">
+      <img src="img/apertura-2026.webp" width="1400" height="984" alt="El Bululú, antología endiablada, en el Teatro Aldo Braga" loading="lazy" decoding="async">
+      <div class="ft">
+        <p class="lbl">Función de apertura</p>
+        <h3>El Bululú, antología endiablada</h3>
+        <p class="who">Osqui Guzmán</p>
+        <p class="d">Dirección: Leticia González de Lellis y Osqui Guzmán · CABA.</p>
+        <p class="d">Viernes 6 de marzo en el Teatro Actor Aldo Braga, con la sala llena. Después de la función, Osqui se quedó charlando con el público.</p>
+      </div>
+    </div>
+    <div class="plate prog">
+      <h3>Programación 2026</h3>
+      <ol class="obras">
+        <li><b>El Bululú, antología endiablada</b><span>Dirección: Leticia González de Lellis y Osqui Guzmán · CABA</span><em>Apertura</em></li>
+        <li><b>Agua fantasma, la invasión</b><span>Dirección: Ulises Bechis · Santa Fe</span><em>Convocatoria nacional</em></li>
+        <li><b>La maldición de Ira Vamp</b><span>Dirección: Darío Basualdo · Carlos Casares, Buenos Aires</span><em>Convocatoria nacional</em></li>
+        <li><b>Triple Orquestina Ilustrada</b><span>Dirección: Estefanía Caminotti · Rosario</span><em>Convocatoria nacional</em></li>
+        <li><b>Flota, rapsodia santafesina</b><span>Dirección: Jaquelina Molina, Sebastián Santa Cruz y Javier Swedzky · Santa Fe</span><em>Convocatoria nacional</em></li>
+      </ol>
+      <h4 class="ents-h">Conversatorio 2026</h4>
+      <div class="ents">
+        <a class="ent duo" href="https://www.youtube.com/watch?v=LDFxevjUVhw" target="_blank" rel="noopener"><span class="et"><i>Conversatorio</i><b>Osqui Guzmán y Leticia González de Lellis</b><small>Ver el conversatorio ↗</small></span><span class="ep"><img src="img/ent-osqui.webp" width="900" height="600" alt="" loading="lazy" decoding="async"></span></a>
+        <a class="ent yt" href="https://www.youtube.com/@Segundoplanproducciones/videos" target="_blank" rel="noopener"><img class="yti" src="img/youtube.png" width="128" height="128" alt=""><span class="et"><b>Mirá estas entrevistas</b><small>en nuestro canal de YouTube ↗</small></span></a>
+      </div>
+    </div>
+    <div class="clo reina">
+      <div class="ft">
+        <p class="lbl">Reina del festival</p>
+        <h3>Galupa</h3>
+        <p class="d">En 2026 coronamos al payaso Galupa como reina del festival. Estuvo en todas las ediciones, dando una mano y compartiendo risas y alegría con nosotros.</p>
+      </div>
+      <div class="ph" data-gal><img src="img/galupa-1.webp" width="1600" height="1001" alt="Pato abraza a Galupa, coronada reina del festival" loading="lazy" decoding="async"><img hidden src="img/galupa-2.webp" width="1600" height="1066" alt="El abrazo con Galupa" loading="lazy" decoding="async"><img hidden src="img/galupa-3.webp" width="1600" height="1066" alt="Galupa saluda con la corona puesta" loading="lazy" decoding="async"><img hidden src="img/galupa-4.webp" width="1600" height="1066" alt="Galupa en el escenario antes de la coronación" loading="lazy" decoding="async"><span class="more">+3 fotos</span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.y27{min-height:100svh;display:grid;align-items:center}
+.y27 .plate{max-width:640px}
+.load{margin:24px 0 8px}
+.load .bar{height:12px;border-radius:999px;background:rgba(251,246,241,.18);overflow:hidden}
+.load .bar i{display:block;height:100%;width:72%;border-radius:999px;background:linear-gradient(90deg,var(--coral),#F7B46B,#DDE77A,var(--menta));background-size:200% 100%;animation:fill 2.4s cubic-bezier(.2,.7,.2,1) both,shine 3s linear 2.4s infinite}
+@keyframes fill{from{width:0}}
+@keyframes shine{to{background-position:-200% 0}}
+.load p{display:flex;justify-content:space-between;font-size:14px;font-weight:600;margin:8px 0 0}
+.y27 .btn{margin-top:22px;max-width:420px}
+.inst{margin-top:clamp(28px,4vw,48px);display:flex;flex-wrap:wrap;align-items:center;gap:18px 26px}
+.inst .g{display:flex;flex-direction:column;gap:10px}
+.inst .g span{font-size:12px;font-weight:600;opacity:.8}
+.inst .g div{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.inst img{height:46px;width:auto}
+.inst .i-mu{height:42px}.inst .i-cu{height:54px}.inst .i-int{height:50px}
+.inst .sep{width:1.5px;align-self:stretch;background:rgba(251,246,241,.5)}
+@media (max-width:600px){
+  .inst{flex-direction:column;align-items:stretch;gap:22px}
+  .inst .g{align-items:center;text-align:center;gap:14px}
+  .inst .g div{display:grid;grid-template-columns:auto auto;justify-content:center;justify-items:center;align-items:center;gap:22px 34px}
+  .inst .i-mu{grid-column:1/-1;order:3}
+  .inst .sep{width:64%;height:1.5px;align-self:center;background:rgba(251,246,241,.35)}
+  .inst .i-sp{height:42px}.inst .i-cu{height:52px}.inst .i-mu{height:40px}.inst .i-int{height:48px}
+}
+</style>
+<section class="band y27" id="e2027" data-bg="2027" style="--ac:#A8D7AD">
+  <div class="wrap">
+    <div class="yhead"><h2 class="yn">2027</h2><div class="ymeta"><p class="lbl">Sexta edición</p><p class="when">Marzo de 2027</p></div></div>
+    <div class="plate">
+      <p class="lead">Estamos armando la próxima edición. Muy pronto vas a encontrar acá la convocatoria, la programación y las reservas.</p>
+      <div class="load" role="img" aria-label="Sexta edición en preparación"><div class="bar"><i></i></div><p><span>Cargando la sexta edición</span><span>Próximamente</span></p></div>
+      <a class="btn" href="https://www.instagram.com/teatrodeveranosanlorencino/" target="_blank" rel="noopener"><span>Enterate primero en Instagram<small>@teatrodeveranosanlorencino</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M8 16L16 8M9 8h7v7"/></svg></a>
+    </div>
+    <div class="inst">
+      <div class="g"><span>Organizan</span><div><img class="i-sp" src="logos/segundo-plan.svg" width="2440" height="830" alt="Segundo Plan Producciones"><img class="i-mu" src="logos/municipalidad.svg" width="1759" height="435" alt="Municipalidad de San Lorenzo"><img class="i-cu" src="logos/cultura.svg" width="1018" height="698" alt="Cultura San Lorenzo"></div></div>
+      <i class="sep" aria-hidden="true"></i>
+      <div class="g"><span>Apoya</span><div><img class="i-int" src="logos/int.svg" width="3728" height="1350" alt="Instituto Nacional del Teatro"></div></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<style>
+.team{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2vw,22px);margin-top:clamp(24px,3vw,40px)}
+.pp{margin:0}
+.pp .ph{aspect-ratio:1/1;border-radius:14px;display:grid;place-items:center;background:linear-gradient(160deg,rgba(246,104,91,.5),rgba(94,32,67,.85));border:1px solid rgba(251,246,241,.2);font-size:clamp(34px,5vw,56px);font-weight:800;letter-spacing:-.03em;overflow:hidden}
+.pp .ph img{width:100%;height:100%;object-fit:cover}
+.pp b{display:block;font-size:17px;margin-top:12px;line-height:1.25}
+.pp span{display:block;font-size:14px;opacity:.85;margin-top:3px}
+.pp a.ig{display:inline-block;margin-top:6px;font-size:14px;font-weight:700;color:var(--menta);text-decoration:none;border-bottom:1.5px solid rgba(168,215,173,.45);overflow-wrap:anywhere}
+.pp a.ig:hover{border-color:var(--menta)}
+.sp{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:center;margin-top:clamp(48px,7vw,96px)}
+.sp .logo img{width:min(100%,380px);height:auto}
+.sp h3{font-size:clamp(24px,2.6vw,32px);font-weight:800;margin:0;letter-spacing:-.01em}
+.sp p{margin:12px 0 0;max-width:62ch}
+.sp .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.sp .row .btn{flex:1 1 260px}
+.works{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.8vw,20px);margin-top:clamp(24px,3vw,36px)}
+.work{display:flex;flex-direction:column;border-radius:16px;overflow:hidden;background:#1d0714;border:1px solid rgba(251,246,241,.14);text-decoration:none;transition:transform .2s,border-color .2s}
+.work:hover{transform:translateY(-3px);border-color:rgba(251,246,241,.5)}
+.work .pic{position:relative;aspect-ratio:4/3}
+.work .pic img{width:100%;height:100%;object-fit:cover}
+.work .pic::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(180deg,transparent,#1d0714)}
+.work .tx{padding:4px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.work h4{font-size:20px;line-height:1.15;font-weight:800;margin:0}
+.work .tag{font:500 12px/1.2 O,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--menta);margin:0}
+.work p{font-size:14px;line-height:1.5;margin:0;opacity:.92}
+.work .cr{font-size:13px;opacity:.75}
+.work .go{margin-top:auto;padding-top:8px;font-weight:700;font-size:14px;display:flex;align-items:center;gap:6px}
+@media (max-width:1000px){.works{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:860px){.team{grid-template-columns:repeat(2,minmax(0,1fr))}.sp{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.works{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="equipo" data-bg="equipo" style="--ac:#A8D7AD">
+  <div class="wrap">
+    <p class="lbl">Quiénes somos</p>
+    <h2 class="h2">Un equipo de trabajadores de la cultura de San Lorenzo</h2>
+    <span class="rule"></span>
+    <p class="intro-p">Venimos de la gestión cultural, la producción teatral y el trabajo comunitario. Armamos el festival junto a instituciones públicas, comercios de la ciudad y la comunidad, para que el teatro llegue a todos y siga cada verano.</p>
+    <div class="team">
+      <figure class="pp"><div class="ph"><img src="img/eq-pato.webp" width="540" height="540" alt="Foto de perfil de Pato Maggioni" loading="lazy" decoding="async"></div><b>Lucas “Pato” Maggioni</b><span>Dirección general, programación y diseño</span><a class="ig" href="https://www.instagram.com/elpatomaggioni/" target="_blank" rel="noopener">@elpatomaggioni</a></figure>
+      <figure class="pp"><div class="ph"><img src="img/eq-sirley.webp" width="600" height="600" alt="Foto de perfil de Sirley Agüero Chiurchiu" loading="lazy" decoding="async"></div><b>Sirley Agüero Chiurchiu</b><span>Producción artística y logística</span><a class="ig" href="https://www.instagram.com/s.1.9.9.6/" target="_blank" rel="noopener">@s.1.9.9.6</a></figure>
+      <figure class="pp"><div class="ph"><img src="img/eq-noelia.webp" width="600" height="600" alt="Foto de perfil de Noelia Arrabal" loading="lazy" decoding="async"></div><b>Noelia Arrabal</b><span>Prensa, comunicación y públicos</span><a class="ig" href="https://www.instagram.com/liagrisel_/" target="_blank" rel="noopener">@liagrisel_</a></figure>
+      <figure class="pp"><div class="ph"><img src="img/eq-federica.webp" width="600" height="600" alt="Foto de perfil de Federica Durán" loading="lazy" decoding="async"></div><b>Federica Durán</b><span>Contenidos y coordinación técnica</span><a class="ig" href="https://www.instagram.com/fede_duraan/" target="_blank" rel="noopener">@fede_duraan</a></figure>
+    </div>
+
+    <div class="sp">
+      <div class="logo"><img src="logos/segundo-plan.svg" width="2440" height="830" alt="Segundo Plan Producciones"></div>
+      <div>
+        <h3>Segundo Plan Producciones</h3>
+        <p>Es la asociación de teatristas que Pato y Sirley llevan adelante desde San Lorenzo. Trabajan en colectivo y arman el mejor equipo para cada producción que se proponen, de la idea al estreno.</p>
+        <p>Piensan el teatro desde el derecho de cada espectador, con una mirada puesta en acercarlo a comunidades con poco acceso. Por eso crean obras propias, las hacen circular, organizan este festival y participan de los espacios que persiguen esos mismos objetivos.</p>
+        <p>También ofrecen servicios de comunicación: creación de contenido digital, entrevistas, reportajes, fotografía y material audiovisual, con una mirada clara y cuidada en lo estético. Con las entrevistas a artistas de la ciudad, además, van guardando la historia del teatro sanlorencino.</p>
+        <div class="row">
+          <a class="btn" href="https://www.youtube.com/@Segundoplanproducciones" target="_blank" rel="noopener"><span>Entrevistas en YouTube<small>@Segundoplanproducciones</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M8 16L16 8M9 8h7v7"/></svg></a>
+          <a class="btn" href="https://www.instagram.com/segundoplanproducciones/" target="_blank" rel="noopener"><span>Segundo Plan en Instagram<small>@segundoplanproducciones</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M8 16L16 8M9 8h7v7"/></svg></a>
+        </div>
+      </div>
+    </div>
+
+    <h3 style="font-size:clamp(22px,2.4vw,28px);font-weight:800;margin:clamp(40px,5vw,64px) 0 0">Nuestras obras</h3>
+    <div class="works">
+      <a class="work" href="https://www.instagram.com/loschuchosteatro/" target="_blank" rel="noopener">
+        <div class="pic"><img src="img/obra-chuchos.webp" width="1000" height="667" alt="Los cuatro personajes de Los Chuchos" loading="lazy" decoding="async"></div>
+        <div class="tx"><p class="tag">Para infancias · 2023</p><h4>Los Chuchos</h4><p>La Luz Mala, la Chancha Encadenada, el Pombero y la Solapa, personajes de leyendas del interior argentino, enfrentan sus miedos y aprenden a superarlos juntos.</p><p class="cr">Dirección: Pato Maggioni</p><span class="go">Ver en Instagram ↗</span></div>
+      </a>
+      <a class="work" href="https://www.instagram.com/juandelospajaros.titeres/" target="_blank" rel="noopener">
+        <div class="pic"><img src="img/obra-juan.webp" width="1000" height="750" alt="Títeres de Juan de los Pájaros" loading="lazy" decoding="async"></div>
+        <div class="tx"><p class="tag">Títeres para todas las edades · 2023</p><h4>Juan de los Pájaros</h4><p>Una bandada se come la siembra del campo de Don Ernesto, que ordena exterminar a los pájaros. Juan e Inesita buscan otra salida. Con música en vivo.</p><p class="cr">Dirección: Fabricio Del Torre</p><span class="go">Ver en Instagram ↗</span></div>
+      </a>
+      <a class="work" href="https://www.instagram.com/paralisis.laobra/" target="_blank" rel="noopener">
+        <div class="pic"><img src="img/obra-paralisis.webp" width="1000" height="667" alt="Escena de Parálisis" loading="lazy" decoding="async"></div>
+        <div class="tx"><p class="tag">Para mayores de 16 · 2024</p><h4>Parálisis</h4><p>Ada, una estudiante agobiada por la exigencia de ser productiva, sufre parálisis del sueño. Con el tiempo, su Parálisis toma cuerpo como un espectro con el que arma un vínculo cada vez más violento.</p><p class="cr">Escrita y dirigida por Pato Maggioni</p><span class="go">Ver en Instagram ↗</span></div>
+      </a>
+      <a class="work" href="https://www.instagram.com/algundiatodomejora/" target="_blank" rel="noopener">
+        <div class="pic"><img src="img/obra-algun-dia.webp" width="1000" height="667" alt="Escena de Algún día todo mejora" loading="lazy" decoding="async"></div>
+        <div class="tx"><p class="tag">Para público adulto · 2025</p><h4>Algún día todo mejora</h4><p>Laura es maestra. Al intentar frenar una pelea en el aula, un alumno la hiere y su memoria se fragmenta. En escena intenta reconstruir lo que pasó para entender cómo seguir.</p><p class="cr">Escrita y dirigida por Pato Maggioni</p><span class="go">Ver en Instagram ↗</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+.salas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,24px);margin-top:clamp(24px,3vw,36px)}
+.sala{border-radius:16px;overflow:hidden;background:#1d0714;border:1px solid rgba(251,246,241,.14);display:flex;flex-direction:column}
+.sala img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.sala .tx{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.sala h3{font-size:22px;font-weight:800;margin:0;line-height:1.15}
+.sala p{margin:0;font-size:15px}
+.sala .cap{font-size:14px;opacity:.8}
+.sala .btn{margin-top:12px;align-self:flex-start;min-height:48px;padding:10px 18px;background:var(--crema);color:var(--ciruela);border-color:var(--crema)}
+@media (max-width:760px){.salas{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="salas" data-bg="equipo" style="--ac:#A8D7AD;padding-top:0">
+  <div class="wrap">
+    <p class="lbl">Salas</p>
+    <h2 class="h2">Dónde se hace el festival</h2>
+    <span class="rule"></span>
+    <p class="intro-p">Las funciones son en el Centro Cultural de San Lorenzo, en sus dos salas. Tocá “Cómo llegar” y se abre el mapa.</p>
+    <div class="salas">
+      <article class="sala">
+        <img src="img/sala-aldo-braga.webp" width="1000" height="667" alt="Platea llena del Teatro Actor Aldo Braga" loading="lazy" decoding="async">
+        <div class="tx"><h3>Teatro Actor Aldo Braga</h3><p>Entre Ríos 510, esquina San Carlos · San Lorenzo</p><p class="cap">Unas 550 butacas</p>
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Teatro%20Actor%20Aldo%20Braga%2C%20Entre%20R%C3%ADos%20510%2C%20San%20Lorenzo%2C%20Santa%20Fe" target="_blank" rel="noopener"><span>Cómo llegar</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M8 16L16 8M9 8h7v7"/></svg></a></div>
+      </article>
+      <article class="sala">
+        <img src="img/sala-perrone.webp" width="1000" height="667" alt="Función en la Sala Bernardo Perrone" loading="lazy" decoding="async">
+        <div class="tx"><h3>Sala Bernardo Perrone</h3><p>Centro Cultural y Educativo Municipal “Brigadier Estanislao López” · San Carlos 1950, San Lorenzo</p><p class="cap">110 butacas</p>
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Sala%20Bernardo%20Perrone%2C%20San%20Carlos%201950%2C%20San%20Lorenzo%2C%20Santa%20Fe" target="_blank" rel="noopener"><span>Cómo llegar</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M8 16L16 8M9 8h7v7"/></svg></a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+.banca{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(20px,4vw,56px);align-items:center}
+.alias{background:var(--crema);color:var(--ciruela);border-radius:20px;padding:clamp(22px,3vw,34px)}
+.alias .k{font:500 13px/1 O,sans-serif;letter-spacing:.08em;text-transform:uppercase;margin:0;opacity:.8}
+.alias .v{font-size:clamp(26px,3.4vw,38px);font-weight:800;letter-spacing:-.02em;margin:8px 0 0;overflow-wrap:anywhere}
+.alias button{margin-top:18px;min-height:50px;padding:12px 22px;border-radius:999px;border:0;background:var(--ciruela);color:var(--crema);font:700 16px M,sans-serif;cursor:pointer}
+.alias button:hover{background:#7a2b58}
+.alias .ok{margin:10px 0 0;font-size:14px;font-weight:600;min-height:1.4em}
+@media (max-width:760px){.banca{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="banca" data-bg="equipo" style="--ac:#A8D7AD;padding-top:0">
+  <div class="wrap banca">
+    <div>
+      <p class="lbl">Bancá el festival</p>
+      <h2 class="h2">Gratis para el público, no para hacerlo</h2>
+      <span class="rule"></span>
+      <p class="intro-p">Todas las funciones son con entrada libre, pero el festival tiene costos: cachets para los elencos, técnica, traslados y comunicación. Al final de cada función pasamos la gorra, y también podés aportar por transferencia. Cualquier monto suma.</p>
+    </div>
+    <div class="alias">
+      <p class="k">Alias para transferir</p>
+      <p class="v" id="alias">festi.teatro.verano</p>
+      <button type="button" id="copy">Copiar alias</button>
+      <p class="ok" id="ok" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<style>
+.acomp h3{font-size:20px;font-weight:800;margin:clamp(28px,4vw,40px) 0 14px}
+.acomp .sub{margin:-6px 0 14px;font-size:15px;opacity:.85}
+.insts{display:flex;flex-wrap:wrap;align-items:center;gap:26px 44px;padding:clamp(20px,3vw,32px);border-radius:16px;border:1px solid rgba(251,246,241,.14);background:rgba(20,4,13,.35)}
+.insts img{width:auto;max-width:100%}
+.insts .i-int{height:54px}.insts .i-sf{height:30px}.insts .i-mu{height:46px}.insts .i-cu{height:58px}
+.names{display:flex;flex-wrap:wrap;gap:8px 22px;margin:16px 0 0;padding:0;list-style:none;font-size:15px;font-weight:600}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:0;padding:0;list-style:none}
+.tiles li{margin:0}
+.tiles img{width:100%;height:auto;aspect-ratio:3/2;border-radius:12px;background:#fff}
+.cta{margin-top:24px;font-size:16px}
+.cta a{font-weight:700}
+@media (max-width:480px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.tiles img{border-radius:9px}}
+@media (max-width:600px){
+  .insts{display:grid;grid-template-columns:1fr 1fr;justify-items:center;align-items:center;gap:28px 16px;padding:26px 18px}
+  .insts .i-int{order:1;height:46px}.insts .i-cu{order:2;height:54px}
+  .insts .i-mu{order:3;grid-column:1/-1;height:42px}.insts .i-sf{order:4;grid-column:1/-1;height:26px}
+}
+</style>
+<section class="band acomp" id="acompanan" data-bg="equipo" style="--ac:#A8D7AD;padding-top:0">
+  <div class="wrap">
+    <p class="lbl">Acompañan</p>
+    <h2 class="h2">Instituciones y comercios que acompañaron el festival</h2>
+    <span class="rule"></span>
+    <h3>Instituciones</h3>
+    <div class="insts">
+      <img class="i-int" src="logos/int.svg" width="3728" height="1350" alt="Instituto Nacional del Teatro" loading="lazy">
+      <img class="i-sf" src="logos/ministerio-santafe.svg" width="964" height="123" alt="Ministerio de Cultura de la Provincia de Santa Fe" loading="lazy">
+      <img class="i-mu" src="logos/municipalidad.svg" width="1759" height="435" alt="Municipalidad de San Lorenzo" loading="lazy">
+      <img class="i-cu" src="logos/cultura.svg" width="1018" height="698" alt="Cultura San Lorenzo" loading="lazy">
+    </div>
+    <p style="margin:14px 0 0;font-size:15px">También acompañó el Ministerio de Cultura de la Nación.</p>
+    <p style="margin:16px 0 0;font-weight:700">Apoyo y reconocimiento a lo largo de las ediciones</p>
+    <ul class="names"><li>Concejal Esteban Arico</li><li>Concejal Martín Cerdera</li><li>Diputada provincial Varinia Drisun</li><li>Diputada provincial Silvana Di Stefano</li><li>Senador provincial Armando Traferri</li></ul>
+    <h3>Comercios y emprendimientos</h3>
+    <p class="sub">Los que acompañaron la edición 2026.</p>
+    <ul class="tiles">
+      <li><img src="img/com-hotel.webp" width="480" height="320" alt="Hotel Libertador" loading="lazy" decoding="async"></li>
+      <li><img src="img/com-outlet.webp" width="480" height="320" alt="Outlet Bermudez" loading="lazy" decoding="async"></li>
+      <li><img src="img/com-enjoy.webp" width="480" height="320" alt="Espacio Cultural Enjoy, Asociación Civil Alma Latinoamericana" loading="lazy" decoding="async"></li>
+      <li><img src="img/com-oliverio.webp" width="480" height="320" alt="Oliverio Libros" loading="lazy" decoding="async"></li>
+      <li><img src="img/com-frida.webp" width="480" height="320" alt="Frida Kahlo, taller de marcos y tabaquería" loading="lazy" decoding="async"></li>
+      <li><img src="img/com-cocina.webp" width="480" height="320" alt="La cocina de Maru" loading="lazy" decoding="async"></li>
+      <li><img src="img/com-tenddencias.webp" width="480" height="320" alt="Tenddencias" loading="lazy" decoding="async"></li>
+      <li><img src="img/com-n8.webp" width="480" height="320" alt="Numeral 8" loading="lazy" decoding="async"></li>
+      <li><img src="img/com-jp.webp" width="480" height="320" alt="JP Panadería y Confitería" loading="lazy" decoding="async"></li>
+      <li><img src="img/com-control.webp" width="480" height="320" alt="Control Pilates" loading="lazy" decoding="async"></li>
+      <li><img src="img/com-boutique.webp" width="480" height="320" alt="Boutique, bebidas y delicatessen" loading="lazy" decoding="async"></li>
+      <li><img src="img/com-centro.webp" width="480" height="320" alt="Centro, papelera y artística" loading="lazy" decoding="async"></li>
+      <li><img src="img/com-hangar.webp" width="480" height="320" alt="Hangar 657" loading="lazy" decoding="async"></li>
+      <li><img src="img/com-trobriand.webp" width="480" height="320" alt="Librería Trobriand" loading="lazy" decoding="async"></li>
+      <li><img src="img/com-imagina.webp" width="480" height="320" alt="Imagina Libros" loading="lazy" decoding="async"></li>
+      <li><img src="img/com-biblos.webp" width="480" height="320" alt="Biblos, todos los libros" loading="lazy" decoding="async"></li>
+      <li><img src="img/com-erudito.webp" width="480" height="320" alt="El Erudito Libros" loading="lazy" decoding="async"></li>
+      <li><img src="img/com-445.webp" width="480" height="320" alt="445 Café Bar" loading="lazy" decoding="async"></li>
+    </ul>
+    <p class="cta">¿Tenés un comercio y querés sumarte a la próxima edición? Escribinos a <a href="mailto:segundoplanproducciones@gmail.com">segundoplanproducciones@gmail.com</a></p>
+  </div>
+</section>
+
+<style>
+.foot{background:#16050e;padding:clamp(32px,5vw,56px) max(5vw,16px) 28px;border-top:1px solid rgba(251,246,241,.12)}
+.foot .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+.foot img{height:64px;width:auto}
+.foot ul{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 22px;font-weight:600;font-size:15px}
+.foot a{text-decoration:none;border-bottom:1.5px solid rgba(251,246,241,.35)}
+.foot a:hover{border-color:var(--crema)}
+.foot small{display:block;font-size:13px;opacity:.7;margin-top:18px}
+@media (max-width:600px){.foot .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <img src="logos/festival-horizontal.svg" width="929" height="357" alt="Festival Teatro de Verano Sanlorencino">
+      <ul>
+        <li><a href="mailto:segundoplanproducciones@gmail.com">segundoplanproducciones@gmail.com</a></li>
+        <li><a href="https://www.instagram.com/teatrodeveranosanlorencino/" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="https://www.facebook.com/teatrodeveranosanlorencino" target="_blank" rel="noopener">Facebook</a></li>
+        <li><a href="https://www.youtube.com/@Segundoplanproducciones" target="_blank" rel="noopener">YouTube</a></li>
+      </ul>
+      <small>Segundo Plan Producciones · San Lorenzo, Santa Fe, Argentina</small>
+    </div>
+    <a href="#inicio" style="border:0;font-weight:700;font-size:14px">Volver arriba ↑</a>
+  </div>
+</footer>
+
+<script>
+{
+  const secs=[...document.querySelectorAll('[data-bg]')];
+  const layers={};
+  document.querySelectorAll('.bgs [data-k]').forEach(l=>{layers[l.dataset.k]=l});
+  const navs=[...document.querySelectorAll('.yrs a.y')];
+  const root=document.documentElement;
+  let ticking=false;
+  const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+  const paint=()=>{
+    ticking=false;
+    const H=innerHeight;
+    let cur=0;
+    secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<=H*.35)cur=i});
+    const next=secs[cur+1];
+    let t=0;
+    if(next){t=clamp((H*.95-next.getBoundingClientRect().top)/(H*.6),0,1)}
+    const kc=secs[cur].dataset.bg,kn=next?next.dataset.bg:null;
+    for(const k in layers){
+      let o=0;
+      if(k===kc)o=1;
+      if(k===kn&&kn!==kc)o=t;
+      layers[k].style.opacity=o;
+    }
+    const act=t>.5&&next?next:secs[cur];
+    const ac=getComputedStyle(act).getPropertyValue('--ac').trim();
+    if(ac)root.style.setProperty('--ac',ac);
+    const id=act.id;
+    navs.forEach(a=>{const on=a.getAttribute('href')==='#'+id;if(on&&!a.classList.contains('on')){const n=a.parentElement;n.scrollTo({left:a.offsetLeft-n.clientWidth/2+a.offsetWidth/2,behavior:'smooth'})}a.classList.toggle('on',on)});
+  };
+  const req=()=>{if(!ticking){ticking=true;requestAnimationFrame(paint)}};
+  addEventListener('scroll',req,{passive:true});
+  addEventListener('resize',req);
+  paint();
+
+  const btn=document.getElementById('copy'),ok=document.getElementById('ok'),al=document.getElementById('alias');
+  btn.addEventListener('click',async()=>{
+    const txt=al.textContent.trim();
+    try{await navigator.clipboard.writeText(txt);ok.textContent='¡Copiado! Pegalo en tu app del banco.'}
+    catch(e){const r=document.createRange();r.selectNodeContents(al);const s=getSelection();s.removeAllRanges();s.addRange(r);let c=false;try{c=document.execCommand('copy')}catch(_){}ok.textContent=c?'¡Copiado! Pegalo en tu app del banco.':'Quedó seleccionado: copialo con el teléfono o con Ctrl+C.'}
+  });
+}
+</script>
+<style>
+.zoom{cursor:zoom-in}
+.lb{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgba(14,3,10,.97);color:var(--crema)}
+.lb::backdrop{background:transparent}
+.lb[open]{display:grid;place-items:center}
+.lb figure{margin:0;display:grid;justify-items:center;gap:12px;padding:56px 64px 28px}
+.lb img{max-width:min(92vw,1600px);max-height:80svh;width:auto;height:auto;border-radius:8px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.lb figcaption{font-size:15px;font-weight:600;text-align:center;max-width:60ch;opacity:.9}
+.lb button{position:absolute;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;border:1.5px solid rgba(251,246,241,.4);background:rgba(36,8,24,.7);color:var(--crema);font:700 24px/1 M,sans-serif;cursor:pointer}
+.lb button:hover{border-color:var(--crema)}
+.lb .x{top:14px;right:14px}
+.lb .pv{left:14px;top:50%;transform:translateY(-50%)}
+.lb .nx{right:14px;top:50%;transform:translateY(-50%)}
+@media (max-width:600px){.lb figure{padding:64px 10px 80px}.lb .pv,.lb .nx{top:auto;bottom:16px;transform:none}.lb .pv{left:calc(50% - 60px)}.lb .nx{right:calc(50% - 60px)}}
+</style>
+<dialog class="lb" id="lb" aria-label="Foto ampliada">
+  <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+  <button class="pv" type="button" id="lbPv" aria-label="Foto anterior">‹</button>
+  <button class="nx" type="button" id="lbNx" aria-label="Foto siguiente">›</button>
+  <button class="x" type="button" id="lbX" aria-label="Cerrar">×</button>
+</dialog>
+<script>
+(()=>{
+  const lb=document.getElementById('lb'); if(!lb||!lb.showModal) return;
+  const im=document.getElementById('lbImg'), cap=document.getElementById('lbCap');
+  const sel='.mos img,.strip img,.feat img,.clo .ph img,.sala img,.act .ap img';
+  let list=[], i=0;
+  const show=()=>{const el=list[i]; im.src=el.currentSrc||el.src; im.alt=el.alt; cap.textContent=el.alt||'';
+    const many=list.length>1; document.getElementById('lbPv').hidden=!many; document.getElementById('lbNx').hidden=!many};
+  document.querySelectorAll(sel).forEach(el=>{
+    el.classList.add('zoom'); el.tabIndex=0; el.setAttribute('role','button');
+    const open=()=>{const card=el.closest('.act,[data-gal]'); const grp=card||el.closest('section')||document; list=[...grp.querySelectorAll(sel)].filter(x=>card||!x.closest('.act,[data-gal]')); i=list.indexOf(el); show(); lb.showModal()};
+    el.addEventListener('click',open);
+    el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}});
+  });
+  const step=d=>{i=(i+d+list.length)%list.length; show()};
+  document.getElementById('lbPv').onclick=e=>{e.stopPropagation();step(-1)};
+  document.getElementById('lbNx').onclick=e=>{e.stopPropagation();step(1)};
+  document.getElementById('lbX').onclick=()=>lb.close();
+  lb.addEventListener('click',e=>{if(e.target===lb||e.target.tagName==='FIGURE')lb.close()});
+  lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')step(-1); if(e.key==='ArrowRight')step(1)});
+  let x0=null; lb.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
+  lb.addEventListener('touchend',e=>{if(x0===null)return; const dx=e.changedTouches[0].clientX-x0; if(Math.abs(dx)>50)step(dx<0?1:-1); x0=null});
+})();
+</script>
+</body>
+</html>
