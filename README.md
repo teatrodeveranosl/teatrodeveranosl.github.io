@@ -1,6 +1,6 @@
 # Festival Teatro de Verano Sanlorencino · web
 
-Web oficial del festival (la que va en la bio de Instagram): https://teatrodeverano.github.io
+Web oficial del festival (la que va en la bio de Instagram): https://teatrodeveranosl.github.io
 
 Organiza Segundo Plan Producciones · San Lorenzo, Santa Fe.
 
@@ -8,7 +8,7 @@ Organiza Segundo Plan Producciones · San Lorenzo, Santa Fe.
 
 - `index.html`: toda la página (textos, estilos y funcionamiento).
 - `img/`, `logos/`, `fonts/`: fotos, logos y tipografías.
-- `reservas/`: atajo que lleva a las reservas (`segundoplanproducciones.github.io/reservas/`).
+- `reservas/`: atajo (teatrodeveranosl.github.io/reservas) que lleva a las reservas (`segundoplanproducciones.github.io/reservas/`).
 - `404.html`: página para links mal escritos.
 - `.nojekyll`: hace que GitHub publique los archivos tal cual.
 
