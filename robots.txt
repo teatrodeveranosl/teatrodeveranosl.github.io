@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://teatrodeveranosl.github.io/sitemap.xml

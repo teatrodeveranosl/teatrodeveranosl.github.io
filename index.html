@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Teatro de Verano Sanlorencino</title>
-<meta name="description" content="Festival Teatro de Verano Sanlorencino: teatro gratuito, comunitario y de calidad en San Lorenzo, Santa Fe, desde 2022. Organiza Segundo Plan Producciones.">
+<title>Festival Teatro de Verano Sanlorencino · San Lorenzo, Santa Fe</title>
+<meta name="description" content="Festival Teatro de Verano Sanlorencino: teatro gratuito, comunitario y de calidad en San Lorenzo, Santa Fe, desde 2022. Sexta edición en marzo de 2027. Organiza Segundo Plan Producciones.">
 <meta name="theme-color" content="#5E2043">
 <meta property="og:title" content="Festival Teatro de Verano Sanlorencino">
 <meta property="og:description" content="Teatro gratuito, comunitario y de calidad en nuestra ciudad. Desde 2022 en San Lorenzo, Santa Fe.">
@@ -16,19 +16,36 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<!-- ═══════════ CONFIGURACIÓN RÁPIDA: CONVOCATORIA Y RESERVAS ═══════════
-     Para abrir o cerrar la convocatoria o las reservas, cambiá solo estas líneas:
-     · convocatoria.abierta: true muestra los botones (hub, barra y bloque 2027); false los esconde.
-     · convocatoria.link: el link del Google Form, entre comillas.
-     · convocatoria.cierre: el último día para inscribirse, en formato AAAA-MM-DD (ej. "2027-01-31").
-       La web lo muestra escrito ("domingo 31 de enero") y, pasado ese día, esconde los botones sola.
-     · reservas.abiertas: true muestra "Hacé tu reserva" (hub, barra y bloque 2027); false lo esconde.
-     Sin link, la convocatoria no se muestra aunque diga true. -->
+<!-- ═══════════════ CONFIGURACIÓN RÁPIDA (lo único que hay que tocar) ═══════════════
+     ETAPA: cambia los botones del principio, el estado y el bloque 2027. Escribí una de estas:
+       "preparacion"   → estamos armando la edición (botón principal: Bancá el festival)
+       "convocatoria"  → convocatoria nacional abierta (Postulá tu obra). Necesita convocatoria.link
+       "seleccion"     → convocatoria cerrada, estamos eligiendo las obras
+       "cartelera"     → ya está la programación
+       "reservas"      → reservas abiertas (Reservá tu entrada)
+       "festival"      → durante el festival
+       "posfestival"   → después del festival (agradecimiento)
+     FECHAS: lo que se muestra arriba y en el bloque 2027. Cuando se anuncien los días: "5, 6 y 7 de marzo de 2027".
+     CONVOCATORIA: link del Google Form, link de las bases (opcional), cierre en formato AAAA-MM-DD
+       y hora opcional ("23:59"). Pasado el cierre, la web pasa sola a "seleccion".
+     VIDEO DE PORTADA: rutas de los videos (carpeta video/): el vertical va en celulares y el horizontal en compus.
+       Para cambiarlo, subí los nuevos con el mismo nombre. Para sacarlo, dejá las cuatro rutas vacías ("").
+     MEDICIÓN: el código de GoatCounter (por ejemplo "teatrodeveranosl"). Vacío = no mide nada. -->
 <script>
 window.FESTIVAL = {
-  convocatoria: { abierta: false, link: "", cierre: "" },
-  reservas: { abiertas: false, link: "https://segundoplanproducciones.github.io/reservas/" }
+  etapa: "preparacion",
+  fechas: "Marzo 2027",
+  convocatoria: { link: "", bases: "", cierre: "", hora: "" },
+  reservas: { link: "https://segundoplanproducciones.github.io/reservas/" },
+  video: { celular: "video/portada-celular.mp4", compu: "video/portada-compu.mp4", portada_celular: "video/portada-celular.webp", portada_compu: "video/portada-compu.webp" },
+  medicion: { goatcounter: "" }
 };
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"WebSite","@id":"https://teatrodeveranosl.github.io/#web","url":"https://teatrodeveranosl.github.io/","name":"Festival Teatro de Verano Sanlorencino","inLanguage":"es-AR","publisher":{"@id":"https://teatrodeveranosl.github.io/#sp"}},
+ {"@type":"Organization","@id":"https://teatrodeveranosl.github.io/#sp","name":"Segundo Plan Producciones","email":"segundoplanproducciones@gmail.com","telephone":"+54 9 3476 53-0123","address":{"@type":"PostalAddress","addressLocality":"San Lorenzo","addressRegion":"Santa Fe","addressCountry":"AR"},"sameAs":["https://www.instagram.com/teatrodeveranosanlorencino/","https://www.facebook.com/teatrodeveranosanlorencino","https://www.youtube.com/@Segundoplanproducciones"]}
+]}
 </script>
 <link rel="icon" href="logos/festival-isotipo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/icono-180.png">
@@ -108,33 +125,59 @@ img{max-width:100%;display:block}
 .btn.give:hover{background:linear-gradient(115deg,#F7776B 0%,#F8BE7E 100%);border-color:transparent}
 .btn.give small{opacity:.88;font-weight:600}
 .btn small b{font-weight:inherit}
-.next{display:inline-flex;align-items:center;gap:10px;justify-self:start;margin-top:6px;padding:9px 16px;border:2px solid var(--crema);border-radius:999px;font-weight:700;font-size:14px}
-.next i{width:9px;height:9px;border-radius:50%;background:var(--menta);animation:pulse 1.6s ease-in-out infinite}
+.brand .ed{max-width:none;margin-top:22px;font:500 clamp(22px,2.4vw,28px)/1.1 O,sans-serif;letter-spacing:.04em;text-transform:uppercase}
+.brand .ed b{font-weight:500;color:#F7B46B}
+.brand .ed + .where{margin-top:8px}
+.estado{display:inline-flex;align-items:center;gap:10px;margin:18px auto 0!important;padding:9px 16px;border:2px solid var(--crema);border-radius:999px;font-weight:700!important;font-size:14px!important;max-width:none!important;line-height:1.3!important;text-align:left}
+.estado i{flex:none;width:9px;height:9px;border-radius:50%;background:var(--menta);animation:pulse 1.6s ease-in-out infinite}
+.redes{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:6px;font:500 13px/1 O,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.redes span{opacity:.8;margin-right:2px}
+.redes a{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:rgba(36,8,24,.62);border:1.5px solid rgba(251,246,241,.28);color:var(--crema);transition:background .2s,border-color .2s,transform .2s}
+.redes a:hover{background:rgba(36,8,24,.82);border-color:var(--crema);transform:translateY(-1px)}
+.redes svg{width:21px;height:21px}
+/* Video de portada: arriba de todo. El zócalo del video sigue hacia abajo
+   con el mismo color (--union) y el logo se monta un poco sobre el zócalo. */
+body.has-hero{--union:#6B1E43;--monta:46px}
+@media (min-width:761px){body.has-hero{--union:#711A42;--monta:74px}}
+.hero{position:relative;background:var(--union)}
+.hero video{display:block;width:100%;height:auto;aspect-ratio:9/16;max-height:max(calc(100vh - 120px),150vw);max-height:max(calc(100svh - 120px),150vw);object-fit:cover;object-position:50% 100%;background:var(--union)}
+@media (min-width:761px){.hero video{aspect-ratio:16/9;max-height:max(calc(100vh - 140px),46vw);max-height:max(calc(100svh - 140px),46vw)}}
+.hero::before,.has-hero .hub::before{content:"";position:absolute;z-index:1;inset:0;pointer-events:none;opacity:.06;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:9%;background:linear-gradient(rgba(0,0,0,0),var(--union));pointer-events:none}
+.hero-play{position:absolute;z-index:2;left:50%;top:45%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;border:0;background:rgba(251,246,241,.92);color:var(--ciruela);display:grid;place-items:center;cursor:pointer;box-shadow:0 12px 30px rgba(20,3,12,.45)}
+.hero-play svg{width:34px;height:34px;margin-left:4px}
+.has-hero .hub{min-height:auto;padding-top:0;background:linear-gradient(180deg,var(--union) 0,var(--union) 58%,rgba(94,32,67,0) 100%)}
+.has-hero .hub-in{position:relative;z-index:1;margin-top:calc(var(--monta) * -1)}
+.has-hero .hub .down{display:none}
 @keyframes pulse{50%{opacity:.25}}
 .down{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);font-size:13px;font-weight:600;text-decoration:none;opacity:.85;display:flex;flex-direction:column;align-items:center;gap:4px}
-@media (max-width:760px){.hub-in{grid-template-columns:minmax(0,1fr)}.brand img{width:min(72vw,300px)}.brand p{margin-top:18px}.down{display:none}.hub{min-height:auto;padding-top:36px;padding-bottom:44px}.next{justify-self:center}}
+@media (max-width:760px){.hub-in{grid-template-columns:minmax(0,1fr)}.brand img{width:min(72vw,300px)}.brand p{margin-top:18px}.down{display:none}.hub{min-height:auto;padding-top:36px;padding-bottom:44px}}
 </style>
+<div class="hero" data-hero hidden>
+  <video data-hero-video muted playsinline loop preload="none" aria-label="Video del Festival Teatro de Verano Sanlorencino"></video>
+  <button class="hero-play" type="button" data-hero-play hidden aria-label="Reproducir el video"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+</div>
 <header class="hub" id="inicio" data-bg="hoy">
   <div class="hub-in">
     <div class="brand">
       <img src="logos/festival-vertical.svg" width="928" height="998" alt="Festival Teatro de Verano Sanlorencino">
       <p>Teatro gratuito, comunitario y de calidad en nuestra ciudad.</p>
-      <p class="where">San Lorenzo, Santa&nbsp;Fe · desde&nbsp;2022</p>
+      <p class="ed"><b>6.ª edición</b><span aria-hidden="true"> · </span><span data-fechas>Marzo 2027</span></p>
+      <p class="where">San Lorenzo, Santa&nbsp;Fe · Entrada libre y gratuita</p>
+      <p class="estado"><i aria-hidden="true"></i><span data-estado>Estamos preparando la sexta edición</span></p>
     </div>
     <nav class="links" aria-label="Enlaces principales">
-      <!-- CONVOCATORIA y RESERVAS: se prenden y se apagan desde la CONFIGURACIÓN RÁPIDA (arriba de todo) -->
-      <a class="btn hot" href="#" data-conv data-conv-link target="_blank" rel="noopener" hidden><span>Convocatoria abierta 2027<small>Inscribí tu obra<b data-conv-corto></b></small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      <a class="btn hot" href="https://segundoplanproducciones.github.io/reservas/" data-res data-res-link hidden><span>Hacé tu reserva<small>Entrada libre y gratuita, con reserva previa</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      <a class="btn" href="#historia"><span>Conocé nuestro festival<small>Cinco ediciones, año por año</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
-      <a class="btn give" href="#banca"><span>Bancá el festival<small>Aportá al alias festi.teatro.verano</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
-      <a class="btn" href="#equipo"><span>Quiénes somos<small>El equipo, Segundo Plan y nuestras obras</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
-      <a class="btn" href="#salas"><span>Salas y cómo llegar<small>Teatro Aldo Braga y Sala Perrone</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
-      <a class="btn" href="https://www.youtube.com/@Segundoplanproducciones" target="_blank" rel="noopener"><span>Entrevistas en YouTube<small>Charlas con artistas</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M8 16L16 8M9 8h7v7"/></svg></a>
-      <a class="btn" href="https://www.facebook.com/teatrodeveranosanlorencino" target="_blank" rel="noopener"><span>Seguinos en Facebook</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M8 16L16 8M9 8h7v7"/></svg></a>
-      <a class="btn" href="https://www.instagram.com/teatrodeveranosanlorencino/" target="_blank" rel="noopener"><span>Seguinos en Instagram</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M8 16L16 8M9 8h7v7"/></svg></a>
+      <!-- Los botones con data-en aparecen solo en esas etapas (se elige arriba, en la CONFIGURACIÓN RÁPIDA) -->
+      <a class="btn hot" href="#convocatoria" data-en="convocatoria" data-conv-link target="_blank" rel="noopener" data-goatcounter-click="postular-hub" hidden><span>Postulá tu obra<small>Convocatoria nacional 2027<b data-conv-corto></b></small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn" href="#convocatoria" data-en="convocatoria" data-conv-bases target="_blank" rel="noopener" data-goatcounter-click="bases-hub" hidden><span>Leé las bases<small>Quiénes pueden postularse y cómo</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M8 16L16 8M9 8h7v7"/></svg></a>
+      <a class="btn hot" href="https://segundoplanproducciones.github.io/reservas/" data-en="reservas festival" data-res-link data-goatcounter-click="reservar-hub" hidden><span>Reservá tu entrada<small>Entrada libre y gratuita, con reserva previa</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn" href="#e2027" data-en="cartelera reservas festival" data-goatcounter-click="programacion-hub" hidden><span>Mirá la programación 2027<small>Obras, días, horarios y salas</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+      <a class="btn give" href="#banca" data-goatcounter-click="banca-hub"><span>Bancá el festival<small>Aportá al alias festi.teatro.verano</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+      <a class="btn" href="#historia" data-goatcounter-click="historia-hub"><span>Conocé nuestra historia<small>Cinco ediciones, año por año</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+      <a class="btn" href="#salas" data-en="cartelera reservas festival" hidden><span>Salas y cómo llegar<small>Teatro Aldo Braga y Sala Perrone</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
       <!-- WHATSAPP del festival (consultas): 3476 530123 -->
-      <a class="btn" href="https://wa.me/5493476530123?text=%C2%A1Hola!%20Tengo%20una%20consulta%20sobre%20el%20Festival%20Teatro%20de%20Verano%20Sanlorencino." target="_blank" rel="noopener"><span>Escribinos por WhatsApp<small>Consultas · 3476 530123</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M8 16L16 8M9 8h7v7"/></svg></a>
-      <span class="next"><i></i>6.ª edición · marzo 2027 · próximamente</span>
+      <a class="btn" href="https://wa.me/5493476530123?text=%C2%A1Hola!%20Tengo%20una%20consulta%20sobre%20el%20Festival%20Teatro%20de%20Verano%20Sanlorencino." target="_blank" rel="noopener" data-goatcounter-click="whatsapp-hub"><span>Escribinos por WhatsApp<small>Consultas · 3476 530123</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M8 16L16 8M9 8h7v7"/></svg></a>
+      <div class="redes"><span>Seguinos</span><a href="https://www.instagram.com/teatrodeveranosanlorencino/" target="_blank" rel="noopener" aria-label="Instagram" data-goatcounter-click="red-instagram"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a><a href="https://www.facebook.com/teatrodeveranosanlorencino" target="_blank" rel="noopener" aria-label="Facebook" data-goatcounter-click="red-facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a><a href="https://www.youtube.com/@Segundoplanproducciones" target="_blank" rel="noopener" aria-label="YouTube" data-goatcounter-click="red-youtube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a></div>
     </nav>
   </div>
   <a class="down" href="#historia">Deslizá<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></a>
@@ -154,7 +197,7 @@ img{max-width:100%;display:block}
 </style>
 <nav class="yrs" aria-label="Secciones">
   <a class="iso" href="#inicio" aria-label="Volver al inicio"><img src="logos/festival-isotipo.svg" width="380" height="620" alt=""></a>
-  <a class="y cta" href="#convocatoria" data-conv hidden>Convocatoria</a><a class="y cta" href="https://segundoplanproducciones.github.io/reservas/" data-res data-res-link hidden>Reservas</a><a class="y" href="#e2022">2022</a><a class="y" href="#e2023">2023</a><a class="y" href="#e2024">2024</a><a class="y" href="#e2025">2025</a><a class="y" href="#e2026">2026</a><a class="y" href="#e2027">2027</a><i class="sep" aria-hidden="true"></i><a class="y" href="#equipo">Equipo</a><a class="y" href="#salas">Salas</a><a class="y give" href="#banca">Bancá</a><a class="y" href="#acompanan">Acompañan</a><a class="y" href="#contacto">Contacto</a>
+  <a class="y cta" href="#convocatoria" data-en="convocatoria" hidden>Postulá tu obra</a><a class="y cta" href="https://segundoplanproducciones.github.io/reservas/" data-en="reservas festival" data-res-link hidden>Reservas</a><a class="y" href="#e2022">2022</a><a class="y" href="#e2023">2023</a><a class="y" href="#e2024">2024</a><a class="y" href="#e2025">2025</a><a class="y" href="#e2026">2026</a><a class="y" href="#e2027">2027</a><i class="sep" aria-hidden="true"></i><a class="y" href="#equipo">Equipo</a><a class="y" href="#salas">Salas</a><a class="y give" href="#banca">Bancá</a><a class="y" href="#acompanan">Acompañan</a><a class="y" href="#contacto">Contacto</a>
 </nav>
 
 <style>
@@ -529,6 +572,17 @@ img{max-width:100%;display:block}
 <style>
 .y27{min-height:100svh;display:grid;align-items:center}
 .y27 .plate{max-width:640px}
+.etapas{list-style:none;margin:24px 0 6px;padding:0;display:grid;gap:0}
+.etapas li{position:relative;display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:10px 0 10px 34px;font-size:16px;border-bottom:1px solid rgba(251,246,241,.14);opacity:.62}
+.etapas li::before{content:"";position:absolute;left:4px;top:13px;width:14px;height:14px;border-radius:50%;border:2px solid rgba(251,246,241,.7)}
+.etapas li span{font:500 13px/1.2 O,sans-serif;letter-spacing:.06em;text-transform:uppercase;opacity:.9;white-space:nowrap}
+.etapas li.hecha{opacity:.85}
+.etapas li.hecha::before{background:var(--menta);border-color:var(--menta)}
+.etapas li.ahora{opacity:1}
+.etapas li.ahora b{color:#F7B46B}
+.etapas li.ahora::before{background:#F7B46B;border-color:#F7B46B;box-shadow:0 0 0 5px rgba(247,180,107,.25);animation:pulse 1.6s ease-in-out infinite}
+.etapas li.ahora::after{content:"Ahora";margin-left:auto;font:500 12px/1 O,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:5px 9px;border-radius:999px;background:#F7B46B;color:var(--ciruela)}
+.etapas li.ahora span{display:none}
 .load{margin:24px 0 8px}
 .load .bar{height:12px;border-radius:999px;background:rgba(251,246,241,.18);overflow:hidden}
 .load .bar i{display:block;height:100%;width:72%;border-radius:999px;background:linear-gradient(90deg,var(--coral),#F7B46B,#DDE77A,var(--menta));background-size:200% 100%;animation:fill 2.4s cubic-bezier(.2,.7,.2,1) both,shine 3s linear 2.4s infinite}
@@ -538,7 +592,7 @@ img{max-width:100%;display:block}
 .y27 .btn{margin-top:22px;max-width:420px}
 .conv{margin:22px 0 4px;padding:18px 0 0;border-top:1px solid rgba(251,246,241,.18)}
 .conv .cierre{font-size:clamp(18px,1.8vw,21px);font-weight:600;margin:8px 0 0}
-.conv .cierre b{color:var(--menta)}
+.conv .cierre b{display:block;color:var(--menta);font-size:clamp(17px,4.6vw,22px);white-space:nowrap}
 .conv .btn{margin-top:14px}
 .inst{margin-top:clamp(28px,4vw,48px);display:flex;flex-wrap:wrap;align-items:center;gap:18px 26px}
 .inst .g{display:flex;flex-direction:column;gap:10px}
@@ -558,17 +612,24 @@ img{max-width:100%;display:block}
 </style>
 <section class="band y27" id="e2027" data-bg="2027" style="--ac:#A8D7AD">
   <div class="wrap">
-    <div class="yhead"><h2 class="yn">2027</h2><div class="ymeta"><p class="lbl">Sexta edición</p><p class="when">Marzo de 2027</p></div></div>
+    <div class="yhead"><h2 class="yn">2027</h2><div class="ymeta"><p class="lbl">Sexta edición</p><p class="when" data-fechas>Marzo 2027</p></div></div>
     <div class="plate">
-      <p class="lead" data-lead>Estamos armando la próxima edición. Muy pronto vas a encontrar acá la convocatoria, la programación y las reservas.</p>
-      <div class="conv" id="convocatoria" data-conv hidden>
+      <p class="lead" data-lead>Estamos preparando la sexta edición. Muy pronto abrimos la convocatoria nacional para los elencos que quieran ser parte del festival.</p>
+      <ol class="etapas" aria-label="Cómo viene la sexta edición">
+        <li data-paso="convocatoria"><b>Convocatoria nacional</b></li>
+        <li data-paso="seleccion"><b>Selección de obras</b></li>
+        <li data-paso="cartelera"><b>Programación</b></li>
+        <li data-paso="reservas"><b>Reservas</b></li>
+        <li data-paso="festival"><b>Festival</b><span data-fechas>Marzo 2027</span></li>
+      </ol>
+      <div class="conv" id="convocatoria" data-en="convocatoria" hidden>
         <p class="lbl">Convocatoria nacional abierta</p>
-        <p class="cierre" data-conv-linea hidden>Inscripciones hasta el <b data-conv-cierre></b></p>
-        <a class="btn hot" href="#" data-conv-link target="_blank" rel="noopener"><span>Inscribí tu obra<small>Formulario de inscripción</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <p class="cierre" data-conv-linea hidden>Postulaciones hasta el <b data-conv-cierre></b></p>
+        <a class="btn hot" href="#" data-conv-link target="_blank" rel="noopener" data-goatcounter-click="postular-2027"><span>Postulá tu obra<small>Formulario de postulación</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn" href="#" data-conv-bases target="_blank" rel="noopener" data-goatcounter-click="bases-2027" hidden><span>Leé las bases<small>Requisitos, fechas y condiciones</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M8 16L16 8M9 8h7v7"/></svg></a>
       </div>
-      <a class="btn hot" href="https://segundoplanproducciones.github.io/reservas/" data-res data-res-link hidden><span>Hacé tu reserva<small>Entrada libre y gratuita, con reserva previa</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      <div class="load" role="img" aria-label="Sexta edición en preparación"><div class="bar"><i></i></div><p><span>Cargando la sexta edición</span><span>Próximamente</span></p></div>
-      <a class="btn" href="https://www.instagram.com/teatrodeveranosanlorencino/" target="_blank" rel="noopener"><span>Enterate primero en Instagram<small>@teatrodeveranosanlorencino</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M8 16L16 8M9 8h7v7"/></svg></a>
+      <a class="btn hot" href="https://segundoplanproducciones.github.io/reservas/" data-en="reservas festival" data-res-link data-goatcounter-click="reservar-2027" hidden><span>Reservá tu entrada<small>Entrada libre y gratuita, con reserva previa</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn" href="https://www.instagram.com/teatrodeveranosanlorencino/" target="_blank" rel="noopener"><span>Seguí las novedades en Instagram<small>@teatrodeveranosanlorencino</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M8 16L16 8M9 8h7v7"/></svg></a>
     </div>
     <div class="inst">
       <div class="g"><span>Organizan</span><div><img class="i-sp" src="logos/segundo-plan.svg" width="2440" height="830" alt="Segundo Plan Producciones"><img class="i-mu" src="logos/municipalidad.svg" width="1759" height="435" alt="Municipalidad de San Lorenzo"><img class="i-cu" src="logos/cultura.svg" width="1018" height="698" alt="Cultura San Lorenzo"></div></div>
@@ -713,7 +774,13 @@ img{max-width:100%;display:block}
 .alias .ok{margin:10px 0 0;font-size:15px;font-weight:700;min-height:1.4em}
 .alias .suma{margin:16px 0 0;padding-top:16px;border-top:1px solid rgba(94,32,67,.18);font-size:15px;line-height:1.45}
 .alias .suma b{display:block;font-size:19px;font-weight:800;margin-bottom:2px}
-@media (max-width:760px){.banca{grid-template-columns:minmax(0,1fr);padding:24px 18px}.alias{padding:22px 14px}}
+.comercio{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 28px;padding-top:clamp(20px,3vw,30px);border-top:1px solid rgba(251,246,241,.18)}
+.comercio > div{max-width:52ch}
+.comercio .lbl{color:#F7B46B}
+.comercio h3{margin:6px 0 0;font-size:clamp(22px,2.4vw,28px);font-weight:800;letter-spacing:-.01em}
+.comercio p{margin:8px 0 0;font-size:16px}
+.comercio .btn{flex:0 1 380px}
+@media (max-width:760px){.banca{grid-template-columns:minmax(0,1fr);padding:24px 18px}.alias{padding:22px 14px}.comercio .btn{flex-basis:100%}}
 @media (max-width:600px){.usos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.usos li{border-radius:14px;display:grid;place-items:center;text-align:center;padding:10px 8px;font-size:14.5px;line-height:1.25}}
 </style>
 <section class="band" id="banca" data-bg="equipo" style="--ac:#A8D7AD;padding-top:0">
@@ -722,7 +789,7 @@ img{max-width:100%;display:block}
       <p class="lbl">Bancá el festival</p>
       <h2 class="h2">Para que el teatro siga siendo gratis</h2>
       <span class="rule"></span>
-      <p class="intro-p">El festival es <b>autogestivo</b> y la entrada es <b>libre y gratuita</b>, para que nadie se quede afuera. Hacerlo tiene costos, y tu aporte los hace posibles.</p>
+      <p class="intro-p">La entrada es <b>libre y gratuita</b> y los elencos <b>cobran por su trabajo</b>. El festival es autogestivo: se sostiene con apoyos públicos, comercios de la ciudad y aportes de la comunidad.</p>
       <p class="usa">Con los aportes pagamos</p>
       <ul class="usos"><li>Cachets de los elencos</li><li>Técnica</li><li>Traslados</li><li>Difusión</li></ul>
       <p class="aplauso">Tu aporte es el aplauso que llega hasta la próxima edición.</p>
@@ -734,6 +801,10 @@ img{max-width:100%;display:block}
       <button type="button" id="copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5V5"/></svg><span>Copiar alias</span></button>
       <p class="ok" id="ok" aria-live="polite"></p>
       <p class="suma"><b>Cualquier monto suma</b>También pasamos la gorra al final de cada función.</p>
+    </div>
+  <div class="comercio" id="comercios">
+      <div><p class="lbl">Comercios y empresas</p><h3>¿Querés acompañar con tu comercio?</h3><p>Tu marca puede ser parte de la difusión de la sexta edición. Escribinos y te contamos cómo sumarte.</p></div>
+      <a class="btn give" href="https://wa.me/5493476530123?text=%C2%A1Hola!%20Tengo%20un%20comercio%20o%20empresa%20y%20quiero%20acompa%C3%B1ar%20el%20Festival%20Teatro%20de%20Verano%20Sanlorencino%202027." target="_blank" rel="noopener" data-goatcounter-click="comercio"><span>Quiero acompañar con mi comercio<small>Te respondemos por WhatsApp</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M8 16L16 8M9 8h7v7"/></svg></a>
     </div>
   </div>
 </section>
@@ -885,7 +956,7 @@ img{max-width:100%;display:block}
   const btn=document.getElementById('copy'),ok=document.getElementById('ok'),al=document.getElementById('alias'),lbl=btn.querySelector('span');
   let tm=null;
   const listo=(c)=>{
-    if(c){btn.classList.add('hecho');lbl.textContent='¡Alias copiado!';ok.textContent='Pegalo en la app de tu banco o billetera. ¡Gracias por bancar!';clearTimeout(tm);tm=setTimeout(()=>{btn.classList.remove('hecho');lbl.textContent='Copiar alias'},3000)}
+    if(c){try{window.goatcounter&&goatcounter.count&&goatcounter.count({path:'copiar-alias',title:'Copiar alias',event:true})}catch(_){}btn.classList.add('hecho');lbl.textContent='¡Alias copiado!';ok.textContent='Pegalo en la app de tu banco o billetera. ¡Gracias por bancar!';clearTimeout(tm);tm=setTimeout(()=>{btn.classList.remove('hecho');lbl.textContent='Copiar alias'},3000)}
     else ok.textContent='Quedó seleccionado: copialo con el teléfono o con Ctrl+C.';
   };
   btn.addEventListener('click',async()=>{
@@ -941,29 +1012,65 @@ img{max-width:100%;display:block}
 })();
 </script>
 <script>
-/* Prende la convocatoria y las reservas según la CONFIGURACIÓN RÁPIDA del principio */
+/* Aplica la CONFIGURACIÓN RÁPIDA: etapa, fechas, convocatoria, reservas, video y medición */
 (()=>{
-  const F=window.FESTIVAL||{},c=F.convocatoria||{},r=F.reservas||{};
-  const $$=q=>document.querySelectorAll(q);
+  const F=window.FESTIVAL||{},c=F.convocatoria||{},r=F.reservas||{},v=F.video||{},m=F.medicion||{};
+  const $$=q=>[...document.querySelectorAll(q)];
+  const ETAPAS=['preparacion','convocatoria','seleccion','cartelera','reservas','festival','posfestival'];
+  let etapa=ETAPAS.includes(F.etapa)?F.etapa:'preparacion';
+  // Cierre de la convocatoria (AAAA-MM-DD y hora opcional "HH:MM")
   let cierre=null;
-  if(/^\d{4}-\d{2}-\d{2}$/.test(c.cierre||'')){const[y,m,d]=c.cierre.split('-').map(Number);cierre=new Date(y,m-1,d,23,59,59)}
-  const vencida=!!cierre&&Date.now()>cierre.getTime();
-  if(c.abierta&&c.link&&!vencida){
-    $$('[data-conv]').forEach(e=>e.hidden=false);
-    $$('[data-conv-link]').forEach(e=>e.href=c.link);
-    if(cierre){
-      const f=o=>cierre.toLocaleDateString('es-AR',o).replace(',','');
-      $$('[data-conv-cierre]').forEach(e=>e.textContent=f({weekday:'long',day:'numeric',month:'long'}));
-      $$('[data-conv-corto]').forEach(e=>e.textContent=' · hasta el '+f({day:'numeric',month:'long'}));
-      $$('[data-conv-linea]').forEach(e=>e.hidden=false);
-    }
+  if(/^\d{4}-\d{2}-\d{2}$/.test(c.cierre||'')){
+    const[y,mo,d]=c.cierre.split('-').map(Number);const[h,mi]=/^\d{1,2}:\d{2}$/.test(c.hora||'')?c.hora.split(':').map(Number):[23,59];
+    cierre=new Date(y,mo-1,d,h,mi,59);
   }
-  const lead=document.querySelector('[data-lead]');
-  if(lead&&c.abierta&&c.link&&!vencida)lead.textContent='Estamos armando la próxima edición. La convocatoria nacional ya está abierta; muy pronto vas a encontrar acá la programación y las reservas.';
-  if(r.abiertas&&r.link){
-    if(lead)lead.textContent='Las reservas ya están abiertas: entrada libre y gratuita, con reserva previa.';
-    $$('[data-res]').forEach(e=>e.hidden=false);
-    $$('[data-res-link]').forEach(e=>e.href=r.link);
+  if(etapa==='convocatoria'&&(!c.link||(cierre&&Date.now()>cierre.getTime())))etapa='seleccion';
+  // Mostrar u ocultar según la etapa
+  $$('[data-en]').forEach(e=>{e.hidden=!e.dataset.en.split(/\s+/).includes(etapa)});
+  // Fechas
+  if(F.fechas)$$('[data-fechas]').forEach(e=>e.textContent=F.fechas);
+  // Convocatoria
+  if(c.link)$$('[data-conv-link]').forEach(e=>e.href=c.link);
+  $$('[data-conv-bases]').forEach(e=>{if(c.bases){e.href=c.bases;if(!e.dataset.en)e.hidden=false}else e.hidden=true});
+  if(cierre){
+    const f=o=>cierre.toLocaleDateString('es-AR',o).replace(',','');
+    const hora=/^\d{1,2}:\d{2}$/.test(c.hora||'')?(c.hora.endsWith(':00')?' · '+parseInt(c.hora)+' h':' · '+c.hora+' h'):'';
+    $$('[data-conv-cierre]').forEach(e=>e.textContent=f({weekday:'long',day:'numeric',month:'long'})+hora);
+    $$('[data-conv-corto]').forEach(e=>e.textContent=' · hasta el '+f({day:'numeric',month:'long'}));
+    $$('[data-conv-linea]').forEach(e=>e.hidden=false);
+  }
+  // Reservas
+  if(r.link)$$('[data-res-link]').forEach(e=>e.href=r.link);
+  // Estado (portada) y texto del bloque 2027
+  const ESTADO={preparacion:'Estamos preparando la sexta edición',convocatoria:'Convocatoria nacional abierta',seleccion:'Convocatoria cerrada: estamos eligiendo las obras',cartelera:'¡Ya está la programación 2027!',reservas:'Reservas abiertas',festival:'¡Estamos en pleno festival!',posfestival:'¡Gracias por acompañarnos!'};
+  const LEAD={preparacion:'Estamos preparando la sexta edición. Muy pronto abrimos la convocatoria nacional para los elencos que quieran ser parte del festival.',convocatoria:'La convocatoria nacional está abierta: postulá tu obra para ser parte de la sexta edición.',seleccion:'Cerró la convocatoria nacional. Ahora estamos viendo todas las obras para armar la programación.',cartelera:'Ya está la programación de la sexta edición.',reservas:'Las reservas ya están abiertas: entrada libre y gratuita, con reserva previa.',festival:'¡Estamos en pleno festival! Te esperamos en las salas.',posfestival:'Gracias por ser parte de la sexta edición.'};
+  $$('[data-estado]').forEach(e=>e.textContent=ESTADO[etapa]);
+  $$('[data-lead]').forEach(e=>e.textContent=LEAD[etapa]);
+  // Pasos del bloque 2027
+  const orden=['convocatoria','seleccion','cartelera','reservas','festival'];
+  const pos={preparacion:-1,convocatoria:0,seleccion:1,cartelera:2,reservas:3,festival:4,posfestival:5}[etapa];
+  $$('[data-paso]').forEach(li=>{const k=orden.indexOf(li.dataset.paso);li.classList.toggle('hecha',k<pos);li.classList.toggle('ahora',k===pos)});
+  // Video de portada (se elige el de celular o el de compu según la pantalla)
+  const hero=document.querySelector('[data-hero]'),vid=document.querySelector('[data-hero-video]'),play=document.querySelector('[data-hero-play]');
+  if(hero&&vid&&(v.celular||v.compu)){
+    const ancho=matchMedia('(min-width:761px)');
+    const quieto=matchMedia('(prefers-reduced-motion: reduce)').matches||(navigator.connection&&navigator.connection.saveData);
+    const poner=()=>{const src=(ancho.matches?(v.compu||v.celular):(v.celular||v.compu));const pos=(ancho.matches?(v.portada_compu||v.portada_celular):(v.portada_celular||v.portada_compu))||'';
+      if(vid.dataset.src===src)return;vid.dataset.src=src;vid.src=src;
+      // La imagen fija solo aparece si el video no arranca solo (ahorro de datos, movimiento reducido o bloqueo)
+      const fija=()=>{if(pos)vid.poster=pos;play.hidden=false};
+      if(quieto){vid.preload='none';fija()}else{vid.removeAttribute('poster');vid.preload='auto';vid.play().catch(fija)}};
+    hero.hidden=false;document.body.classList.add('has-hero');poner();
+    ancho.addEventListener?ancho.addEventListener('change',poner):ancho.addListener(poner);
+    play.addEventListener('click',()=>{vid.play();play.hidden=true});
+    vid.addEventListener('playing',()=>{play.hidden=true});
+    // Si el video no se ve (scroll más abajo), se pausa para no gastar batería
+    if(!quieto&&'IntersectionObserver' in window){new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){if(play.hidden)vid.play().catch(()=>{})}else vid.pause()})},{threshold:.05}).observe(hero)}
+  }
+  // Medición (GoatCounter: gratis, sin cookies). Solo si hay código.
+  if(/^[a-z0-9-]+$/.test(m.goatcounter||'')){
+    const sc=document.createElement('script');sc.async=true;sc.src='https://gc.zgo.at/count.js';
+    sc.dataset.goatcounter='https://'+m.goatcounter+'.goatcounter.com/count';document.head.appendChild(sc);
   }
 })();
 </script>
