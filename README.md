@@ -8,7 +8,7 @@ Organiza Segundo Plan Producciones · San Lorenzo, Santa Fe.
 
 - `index.html`: toda la página (textos, estilos y funcionamiento).
 - `img/`, `logos/`, `fonts/`: fotos, logos y tipografías.
-- `video/`: video de portada en dos versiones (vertical para celulares y horizontal para compus) y su imagen fija.
+- `video/`: video de portada. `portada-celular` (con zócalo abajo) va arriba a todo el ancho en el celular, y el logo acompaña al zócalo. `portada-costado` (el mismo video sin zócalo) sale desde la izquierda en la compu. Cada uno con su imagen fija (.webp).
 - `reservas/`: atajo (teatrodeveranosl.github.io/reservas) que lleva a las reservas (`segundoplanproducciones.github.io/reservas/`).
 - `404.html`: página para links mal escritos.
 - `.nojekyll`: hace que GitHub publique los archivos tal cual.

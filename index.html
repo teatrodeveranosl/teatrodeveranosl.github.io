@@ -28,8 +28,9 @@
      FECHAS: lo que se muestra arriba y en el bloque 2027. Cuando se anuncien los días: "5, 6 y 7 de marzo de 2027".
      CONVOCATORIA: link del Google Form, link de las bases (opcional), cierre en formato AAAA-MM-DD
        y hora opcional ("23:59"). Pasado el cierre, la web pasa sola a "seleccion".
-     VIDEO DE PORTADA: rutas de los videos (carpeta video/): el vertical va en celulares y el horizontal en compus.
-       Para cambiarlo, subí los nuevos con el mismo nombre. Para sacarlo, dejá las cuatro rutas vacías ("").
+     VIDEO DE PORTADA (carpeta video/): "archivo" es el vertical con zócalo abajo, para celulares; "compu" es
+       el mismo video sin zócalo, que en la compu sale desde la izquierda. Cada uno con su imagen fija.
+       Para cambiarlos, subí los nuevos con el mismo nombre. Para sacarlos, dejá las rutas vacías ("").
      MEDICIÓN: el código de GoatCounter (por ejemplo "teatrodeveranosl"). Vacío = no mide nada. -->
 <script>
 window.FESTIVAL = {
@@ -37,7 +38,7 @@ window.FESTIVAL = {
   fechas: "Marzo 2027",
   convocatoria: { link: "", bases: "", cierre: "", hora: "" },
   reservas: { link: "https://segundoplanproducciones.github.io/reservas/" },
-  video: { celular: "video/portada-celular.mp4", compu: "video/portada-compu.mp4", portada_celular: "video/portada-celular.webp", portada_compu: "video/portada-compu.webp" },
+  video: { archivo: "video/portada-celular.mp4", imagen: "video/portada-celular.webp", compu: "video/portada-costado.mp4", imagen_compu: "video/portada-costado.webp" },
   medicion: { goatcounter: "" }
 };
 </script>
@@ -135,29 +136,53 @@ img{max-width:100%;display:block}
 .redes a{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:rgba(36,8,24,.62);border:1.5px solid rgba(251,246,241,.28);color:var(--crema);transition:background .2s,border-color .2s,transform .2s}
 .redes a:hover{background:rgba(36,8,24,.82);border-color:var(--crema);transform:translateY(-1px)}
 .redes svg{width:21px;height:21px}
-/* Video de portada: arriba de todo. El zócalo del video sigue hacia abajo
-   con el mismo color (--union) y el logo se monta un poco sobre el zócalo. */
-body.has-hero{--union:#6B1E43;--monta:46px}
-@media (min-width:761px){body.has-hero{--union:#711A42;--monta:74px}}
+/* VIDEO DE PORTADA
+   Celular (y tablets paradas): el video va arriba, a todo el ancho; su zócalo sigue hacia abajo con el mismo
+   color (--union) y el logo se monta sobre el zócalo. Cuando el zócalo sube o baja, el logo lo acompaña.
+   Compu: el video (sin zócalo) sale desde la izquierda con un zócalo ondulado a la derecha y se vuelve a
+   esconder al final de cada vuelta. */
+.hero,.costado{display:none}
 .hero{position:relative;background:var(--union)}
 .hero video{display:block;width:100%;height:auto;aspect-ratio:9/16;max-height:max(calc(100vh - 120px),150vw);max-height:max(calc(100svh - 120px),150vw);object-fit:cover;object-position:50% 100%;background:var(--union)}
-@media (min-width:761px){.hero video{aspect-ratio:16/9;max-height:max(calc(100vh - 140px),46vw);max-height:max(calc(100svh - 140px),46vw)}}
-.hero::before,.has-hero .hub::before{content:"";position:absolute;z-index:1;inset:0;pointer-events:none;opacity:.06;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.hero::before,.has-video .hub::before,.costado .reel::after{content:"";position:absolute;z-index:1;inset:0;pointer-events:none;opacity:.06;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:9%;background:linear-gradient(rgba(0,0,0,0),var(--union));pointer-events:none}
-.hero-play{position:absolute;z-index:2;left:50%;top:45%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;border:0;background:rgba(251,246,241,.92);color:var(--ciruela);display:grid;place-items:center;cursor:pointer;box-shadow:0 12px 30px rgba(20,3,12,.45)}
-.hero-play svg{width:34px;height:34px;margin-left:4px}
-.has-hero .hub{min-height:auto;padding-top:0;background:linear-gradient(180deg,var(--union) 0,var(--union) 58%,rgba(94,32,67,0) 100%)}
-.has-hero .hub-in{position:relative;z-index:1;margin-top:calc(var(--monta) * -1)}
-.has-hero .hub .down{display:none}
+.v-play{position:absolute;z-index:3;left:50%;top:45%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;border:0;background:rgba(251,246,241,.92);color:var(--ciruela);display:grid;place-items:center;cursor:pointer;box-shadow:0 12px 30px rgba(20,3,12,.45)}
+.v-play svg{width:34px;height:34px;margin-left:4px}
+@media (max-width:899px),(orientation:portrait) and (max-width:1199px){
+  body.has-video{--union:#6B1E43;--monta:clamp(46px,11vw,90px)}
+  .has-video .hero{display:block}
+  .has-video .hub{min-height:auto;padding-top:0;padding-bottom:44px;background:linear-gradient(180deg,var(--union) 0,var(--union) 58%,rgba(94,32,67,0) 100%)}
+  .has-video .hub-in{position:relative;z-index:2;grid-template-columns:minmax(0,1fr);margin-top:calc(var(--monta) * -1)}
+  .has-video .brand img{width:min(72vw,300px);will-change:transform}
+  .has-video .brand img + p{margin-top:18px}
+  .has-video .links{width:100%;max-width:520px;margin:0 auto}
+  .has-video .hub .down{display:none}
+}
+@media (min-width:900px) and (orientation:landscape),(min-width:1200px){
+  .has-video .hub::before{display:none}
+  .has-video .hub{--pw:clamp(300px,31vw,560px);--bw:clamp(84px,7.5vw,130px);padding-left:calc(var(--pw) + clamp(24px,3.5vw,64px))}
+  .has-video .costado{display:block}
+  .has-video .hub .down{left:calc(var(--pw) + (100% - var(--pw)) / 2)}
+}
+@media (min-width:900px) and (max-width:1149px) and (orientation:landscape){.has-video .hub{--pw:clamp(240px,25vw,290px)}.has-video .hub-in{gap:28px}}
+.costado{position:absolute;left:0;top:0;bottom:0;width:var(--pw);--p:0}
+.costado .fijo{position:sticky;top:0;height:100vh;height:100svh;max-height:100%}
+.costado .reel{position:absolute;inset:0;overflow:hidden;clip-path:inset(0 calc(100% - max(0px,var(--p) * (100% + var(--bw) * .56) - var(--bw) * .56)) 0 0)}
+.costado video{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 42%;background:#2a0f1f}
+.costado .zocalo{position:absolute;z-index:2;top:0;height:100%;width:var(--bw);left:calc(var(--p) * (var(--pw) + var(--bw) * .56) - var(--bw));overflow:visible;pointer-events:none}
+.costado .ola{animation:ola 16s linear infinite}
+@keyframes ola{to{transform:translateY(500px)}}
+.has-video .hub .down{z-index:2}
 @keyframes pulse{50%{opacity:.25}}
 .down{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);font-size:13px;font-weight:600;text-decoration:none;opacity:.85;display:flex;flex-direction:column;align-items:center;gap:4px}
 @media (max-width:760px){.hub-in{grid-template-columns:minmax(0,1fr)}.brand img{width:min(72vw,300px)}.brand p{margin-top:18px}.down{display:none}.hub{min-height:auto;padding-top:36px;padding-bottom:44px}}
 </style>
 <div class="hero" data-hero hidden>
   <video data-hero-video muted playsinline loop preload="none" aria-label="Video del Festival Teatro de Verano Sanlorencino"></video>
-  <button class="hero-play" type="button" data-hero-play hidden aria-label="Reproducir el video"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+  <button class="v-play" type="button" data-v-play hidden aria-label="Reproducir el video"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
 </div>
 <header class="hub" id="inicio" data-bg="hoy">
+  <div class="costado" data-costado aria-hidden="true"><div class="fijo"><div class="reel"><video data-costado-video muted playsinline loop preload="none"></video></div><svg class="zocalo" viewBox="0 0 100 1000" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="zg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="100" y2="0"><stop offset=".42" stop-color="#792141"/><stop offset="1" stop-color="#792141" stop-opacity="0"/></linearGradient><clipPath id="zr" clipPathUnits="userSpaceOnUse"><path d="M24 -1000 Q40 -875 24 -750 T24 -500 T24 -250 T24 0 T24 250 T24 500 T24 750 T24 1000 T24 1250 T24 1500 T24 1750 T24 2000 L100 2000 L100 -1000Z"/></clipPath><filter id="zb" x="-50%" y="-10%" width="200%" height="120%"><feGaussianBlur stdDeviation="5 4"/></filter></defs><g class="ola"><g clip-path="url(#zr)"><rect x="0" y="-1000" width="100" height="3000" fill="url(#zg)"/><path d="M24 -1000 Q40 -875 24 -750 T24 -500 T24 -250 T24 0 T24 250 T24 500 T24 750 T24 1000 T24 1250 T24 1500 T24 1750 T24 2000" fill="none" stroke="#F6685B" stroke-width="22" filter="url(#zb)"/><path d="M24 -1000 Q40 -875 24 -750 T24 -500 T24 -250 T24 0 T24 250 T24 500 T24 750 T24 1000 T24 1250 T24 1500 T24 1750 T24 2000" fill="none" stroke="#F98A55" stroke-width="7" filter="url(#zb)"/><path d="M24 -1000 Q40 -875 24 -750 T24 -500 T24 -250 T24 0 T24 250 T24 500 T24 750 T24 1000 T24 1250 T24 1500 T24 1750 T24 2000" fill="none" stroke="#FB9A5E" stroke-width="2.5"/></g></g></svg><button class="v-play" type="button" data-v-play hidden tabindex="-1"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button></div></div>
   <div class="hub-in">
     <div class="brand">
       <img src="logos/festival-vertical.svg" width="928" height="998" alt="Festival Teatro de Verano Sanlorencino">
@@ -1050,22 +1075,52 @@ body.has-hero{--union:#6B1E43;--monta:46px}
   const orden=['convocatoria','seleccion','cartelera','reservas','festival'];
   const pos={preparacion:-1,convocatoria:0,seleccion:1,cartelera:2,reservas:3,festival:4,posfestival:5}[etapa];
   $$('[data-paso]').forEach(li=>{const k=orden.indexOf(li.dataset.paso);li.classList.toggle('hecha',k<pos);li.classList.toggle('ahora',k===pos)});
-  // Video de portada (se elige el de celular o el de compu según la pantalla)
-  const hero=document.querySelector('[data-hero]'),vid=document.querySelector('[data-hero-video]'),play=document.querySelector('[data-hero-play]');
-  if(hero&&vid&&(v.celular||v.compu)){
-    const ancho=matchMedia('(min-width:761px)');
+  // Video de portada: en el celular arriba a todo el ancho; en la compu sale desde la izquierda
+  const hero=document.querySelector('[data-hero]'),vh=document.querySelector('[data-hero-video]'),costado=document.querySelector('[data-costado]'),vc=document.querySelector('[data-costado-video]');
+  if(hero&&vh&&costado&&vc&&v.archivo){
+    const chico=matchMedia('(max-width:899px),(orientation:portrait) and (max-width:1199px)');
     const quieto=matchMedia('(prefers-reduced-motion: reduce)').matches||(navigator.connection&&navigator.connection.saveData);
-    const poner=()=>{const src=(ancho.matches?(v.compu||v.celular):(v.celular||v.compu));const pos=(ancho.matches?(v.portada_compu||v.portada_celular):(v.portada_celular||v.portada_compu))||'';
-      if(vid.dataset.src===src)return;vid.dataset.src=src;vid.src=src;
-      // La imagen fija solo aparece si el video no arranca solo (ahorro de datos, movimiento reducido o bloqueo)
-      const fija=()=>{if(pos)vid.poster=pos;play.hidden=false};
-      if(quieto){vid.preload='none';fija()}else{vid.removeAttribute('poster');vid.preload='auto';vid.play().catch(fija)}};
-    hero.hidden=false;document.body.classList.add('has-hero');poner();
-    ancho.addEventListener?ancho.addEventListener('change',poner):ancho.addListener(poner);
-    play.addEventListener('click',()=>{vid.play();play.hidden=true});
-    vid.addEventListener('playing',()=>{play.hidden=true});
+    const logo=document.querySelector('.brand img');
+    const playDe=x=>x.closest('.hero,.costado').querySelector('[data-v-play]');
+    let activo=null;
+    // Celular: altura del borde del zócalo en el video (0 = arriba, 1 = abajo), medida cuadro por cuadro (30 por segundo)
+    const BAJA=[0,.044,.106,.175,.244,.319,.388,.456,.531,.6,.662,.713,.762,.8,.838,.869,.887,.9,.906],SUBE=[.906,.9,.887,.869,.838,.806,.762,.713,.662,.6,.531,.463,.388,.319,.244,.175,.106,.05,0],REPOSO=.906;
+    const tramo=(arr,f)=>{const i=Math.max(0,Math.min(arr.length-1.001,f)),k=Math.floor(i);return arr[k]+(arr[k+1]-arr[k])*(i-k)};
+    const borde=t=>{const f=t*30;if(f<26)return 0;if(f<44)return tramo(BAJA,f-26);if(f<710)return REPOSO;if(f<728)return tramo(SUBE,f-710);return 0};
+    // El logo acompaña al zócalo: sube cuando el zócalo cubre la pantalla y baja con él
+    const mover=t=>{
+      if(!logo)return;
+      if(!chico.matches||quieto||activo!==vh){logo.style.transform='';return}
+      const r=vh.getBoundingClientRect(),alto=r.width*16/9,monta=parseFloat(getComputedStyle(logo.closest('.hub-in')).marginTop)*-1||46;
+      const max=Math.max(0,(r.height-monta)-(r.height-logo.offsetHeight)/2);
+      const d=Math.min((REPOSO-borde(t))*alto,max);
+      logo.style.transform=d>.5?'translateY('+(-d).toFixed(1)+'px)':'';
+    };
+    // Compu: el video sale desde la izquierda al empezar y se esconde al terminar cada vuelta
+    const ENTRA=.75,SALE=.75;
+    const barrer=t=>{
+      const L=vc.duration||22.27;let p=1;
+      if(t<ENTRA)p=1-Math.pow(1-t/ENTRA,3);else if(t>L-SALE)p=1-Math.pow(1-Math.max(0,L-t)/SALE,3);
+      costado.style.setProperty('--p',p.toFixed(4));
+    };
+    const seguir=(x,fn)=>{if('requestVideoFrameCallback' in HTMLVideoElement.prototype){const c=(n,m)=>{fn(m.mediaTime);x.requestVideoFrameCallback(c)};x.requestVideoFrameCallback(c)}else{const c=()=>{if(!x.paused)fn(x.currentTime);requestAnimationFrame(c)};requestAnimationFrame(c)}};
+    seguir(vh,mover);seguir(vc,barrer);
+    vh.addEventListener('playing',()=>{if(logo&&!logo.dataset.entro){logo.dataset.entro=1;logo.style.transition='transform .5s cubic-bezier(.2,.7,.2,1)';mover(vh.currentTime);setTimeout(()=>{logo.style.transition=''},560)}});
+    const poner=()=>{
+      const nuevo=chico.matches?vh:vc,viejo=chico.matches?vc:vh;
+      const src=chico.matches?v.archivo:(v.compu||v.archivo),img=chico.matches?v.imagen:(v.imagen_compu||v.imagen);
+      if(activo===nuevo)return;
+      viejo.pause();viejo.removeAttribute('src');viejo.load();playDe(viejo).hidden=true;
+      activo=nuevo;mover(0);costado.style.setProperty('--p',0);
+      const fija=()=>{if(img)nuevo.poster=img;playDe(nuevo).hidden=false;if(nuevo===vc)costado.style.setProperty('--p',1)};
+      nuevo.src=src;
+      if(quieto){nuevo.preload='none';fija()}else{nuevo.removeAttribute('poster');nuevo.preload='auto';nuevo.play().catch(fija)}
+    };
+    document.body.classList.add('has-video');hero.hidden=false;poner();
+    chico.addEventListener?chico.addEventListener('change',poner):chico.addListener(poner);
+    [vh,vc].forEach(x=>{const b=playDe(x);b.addEventListener('click',()=>{x.play();b.hidden=true});x.addEventListener('playing',()=>{b.hidden=true})});
     // Si el video no se ve (scroll más abajo), se pausa para no gastar batería
-    if(!quieto&&'IntersectionObserver' in window){new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){if(play.hidden)vid.play().catch(()=>{})}else vid.pause()})},{threshold:.05}).observe(hero)}
+    if(!quieto&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>{es.forEach(e=>{const x=e.target===hero?vh:vc;if(x!==activo)return;if(e.isIntersecting){if(playDe(x).hidden)x.play().catch(()=>{})}else x.pause()})},{threshold:.05});io.observe(hero);io.observe(costado)}
   }
   // Medición (GoatCounter: gratis, sin cookies). Solo si hay código.
   if(/^[a-z0-9-]+$/.test(m.goatcounter||'')){
