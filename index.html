@@ -139,8 +139,8 @@ img{max-width:100%;display:block}
 /* VIDEO DE PORTADA
    Celular (y tablets paradas): el video va arriba, a todo el ancho; su zócalo sigue hacia abajo con el mismo
    color (--union) y el logo se monta sobre el zócalo. Cuando el zócalo sube o baja, el logo lo acompaña.
-   Compu: el video (sin zócalo) sale desde la izquierda con un zócalo ondulado a la derecha y se vuelve a
-   esconder al final de cada vuelta. */
+   Compu: el video (sin zócalo) sale desde la izquierda y se funde con color hacia la portada;
+   al final de cada vuelta se vuelve a esconder hacia la izquierda. */
 .hero,.costado{display:none}
 .hero{position:relative;background:var(--union)}
 .hero video{display:block;width:100%;height:auto;aspect-ratio:9/16;max-height:max(calc(100vh - 120px),150vw);max-height:max(calc(100svh - 120px),150vw);object-fit:cover;object-position:50% 100%;background:var(--union)}
@@ -160,18 +160,19 @@ img{max-width:100%;display:block}
 }
 @media (min-width:900px) and (orientation:landscape),(min-width:1200px){
   .has-video .hub::before{display:none}
-  .has-video .hub{--pw:clamp(300px,31vw,560px);--bw:clamp(84px,7.5vw,130px);padding-left:calc(var(--pw) + clamp(24px,3.5vw,64px))}
+  .has-video .hub{--pw:max(300px,min(34vw,66vh));padding-left:calc(var(--pw) * .8 + clamp(16px,2.5vw,48px))}
   .has-video .costado{display:block}
-  .has-video .hub .down{left:calc(var(--pw) + (100% - var(--pw)) / 2)}
+  .has-video .hub .down{left:calc(var(--pw) * .8 + (100% - var(--pw) * .8) / 2)}
 }
-@media (min-width:900px) and (max-width:1149px) and (orientation:landscape){.has-video .hub{--pw:clamp(240px,25vw,290px)}.has-video .hub-in{gap:28px}}
+/* Pantallas muy anchas (o el navegador con zoom al 75% o 50%): el logo y los botones crecen un poco para no quedar chiquitos */
+@media (min-width:2200px) and (min-height:1000px){.has-video .hub-in{zoom:1.25}}
+@media (min-width:3000px) and (min-height:1400px){.has-video .hub-in{zoom:1.6}}
+@media (min-width:900px) and (max-width:1149px) and (orientation:landscape){.has-video .hub{--pw:max(250px,min(28vw,60vh))}.has-video .hub-in{gap:28px}}
 .costado{position:absolute;left:0;top:0;bottom:0;width:var(--pw);--p:0}
 .costado .fijo{position:sticky;top:0;height:100vh;height:100svh;max-height:100%}
-.costado .reel{position:absolute;inset:0;overflow:hidden;clip-path:inset(0 calc(100% - max(0px,var(--p) * (100% + var(--bw) * .56) - var(--bw) * .56)) 0 0)}
+.costado .reel{position:absolute;inset:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,#000 calc(var(--p) * 100% - 36%),transparent calc(var(--p) * 100%));mask-image:linear-gradient(90deg,#000 calc(var(--p) * 100% - 36%),transparent calc(var(--p) * 100%))}
+.costado .reel::before{content:"";position:absolute;z-index:1;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(110,28,68,0) calc(var(--p) * 100% - 56%),rgba(246,104,91,.2) calc(var(--p) * 100% - 32%),rgba(110,28,68,.8) calc(var(--p) * 100% - 6%))}
 .costado video{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 42%;background:#2a0f1f}
-.costado .zocalo{position:absolute;z-index:2;top:0;height:100%;width:var(--bw);left:calc(var(--p) * (var(--pw) + var(--bw) * .56) - var(--bw));overflow:visible;pointer-events:none}
-.costado .ola{animation:ola 16s linear infinite}
-@keyframes ola{to{transform:translateY(500px)}}
 .has-video .hub .down{z-index:2}
 @keyframes pulse{50%{opacity:.25}}
 .down{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);font-size:13px;font-weight:600;text-decoration:none;opacity:.85;display:flex;flex-direction:column;align-items:center;gap:4px}
@@ -182,7 +183,7 @@ img{max-width:100%;display:block}
   <button class="v-play" type="button" data-v-play hidden aria-label="Reproducir el video"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
 </div>
 <header class="hub" id="inicio" data-bg="hoy">
-  <div class="costado" data-costado aria-hidden="true"><div class="fijo"><div class="reel"><video data-costado-video muted playsinline loop preload="none"></video></div><svg class="zocalo" viewBox="0 0 100 1000" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="zg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="100" y2="0"><stop offset=".42" stop-color="#792141"/><stop offset="1" stop-color="#792141" stop-opacity="0"/></linearGradient><clipPath id="zr" clipPathUnits="userSpaceOnUse"><path d="M24 -1000 Q40 -875 24 -750 T24 -500 T24 -250 T24 0 T24 250 T24 500 T24 750 T24 1000 T24 1250 T24 1500 T24 1750 T24 2000 L100 2000 L100 -1000Z"/></clipPath><filter id="zb" x="-50%" y="-10%" width="200%" height="120%"><feGaussianBlur stdDeviation="5 4"/></filter></defs><g class="ola"><g clip-path="url(#zr)"><rect x="0" y="-1000" width="100" height="3000" fill="url(#zg)"/><path d="M24 -1000 Q40 -875 24 -750 T24 -500 T24 -250 T24 0 T24 250 T24 500 T24 750 T24 1000 T24 1250 T24 1500 T24 1750 T24 2000" fill="none" stroke="#F6685B" stroke-width="22" filter="url(#zb)"/><path d="M24 -1000 Q40 -875 24 -750 T24 -500 T24 -250 T24 0 T24 250 T24 500 T24 750 T24 1000 T24 1250 T24 1500 T24 1750 T24 2000" fill="none" stroke="#F98A55" stroke-width="7" filter="url(#zb)"/><path d="M24 -1000 Q40 -875 24 -750 T24 -500 T24 -250 T24 0 T24 250 T24 500 T24 750 T24 1000 T24 1250 T24 1500 T24 1750 T24 2000" fill="none" stroke="#FB9A5E" stroke-width="2.5"/></g></g></svg><button class="v-play" type="button" data-v-play hidden tabindex="-1"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button></div></div>
+  <div class="costado" data-costado aria-hidden="true"><div class="fijo"><div class="reel"><video data-costado-video muted playsinline loop preload="none"></video></div><button class="v-play" type="button" data-v-play hidden tabindex="-1"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button></div></div>
   <div class="hub-in">
     <div class="brand">
       <img src="logos/festival-vertical.svg" width="928" height="998" alt="Festival Teatro de Verano Sanlorencino">
